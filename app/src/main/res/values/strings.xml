@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name" translatable="false">FazePod</string>
+    <string name="bluetooth_unavailable">Turn on Bluetooth and return to FazePod to try again.</string>
+    <string name="scan_failed">BLE scanning is unavailable (%1$d). Open FazePod again.</string>
+    <string name="popup_simulator">The simulator is on. Lid detection needs real mode.</string>
+    <string name="popup_setup">Allow Bluetooth and choose your AirPods in Settings.</string>
+    <string name="overlay_not_found">Look for Display over other apps in Settings</string>
+    <string name="permission_reason">Allow Bluetooth to choose your AirPods. Notifications are optional.</string>
+    <string name="request_permissions">Allow access</string>
+    <string name="no_devices">Turn on Bluetooth and pair your AirPods in Settings.</string>
+    <string name="choose_device">Choose AirPods</string>
+    <string name="change_device">%1$s  ·  Change</string>
+    <string name="presence_enable">Reconnect automatically</string>
+    <string name="presence_hint">Lets Android wake FazePod when these AirPods connect, also after a restart.</string>
+    <string name="presence_failed">Android did not link the AirPods. Keep them connected and try again.</string>
+    <string name="tab_home">AirPods</string>
+    <string name="tab_popup">Popup</string>
+    <string name="tab_settings">Settings</string>
+    <string name="presence_on">Android wakes FazePod when these AirPods connect.</string>
+    <string name="follow_pairs">Follow the pair in use</string>
+    <string name="forget_pair">Forget this pair</string>
+    <string name="source_url" translatable="false">https://github.com/reneguzman7/fazepod</string>
+    <!-- Public address of docs/PRIVACY_POLICY.md. Empty hides the link. -->
+    <string name="privacy_url" translatable="false"></string>
+</resources>

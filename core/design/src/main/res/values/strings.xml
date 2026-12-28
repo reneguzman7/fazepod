@@ -1,0 +1,37 @@
+<resources>
+    <string name="noise_anc">Noise cancellation</string>
+    <string name="noise_transparency">Transparency</string>
+    <string name="noise_adaptive">Adaptive</string>
+    <string name="noise_off">Off</string>
+    <string name="earbud_left">Left</string>
+    <string name="earbud_right">Right</string>
+    <string name="charging_case">Case</string>
+    <string name="headphones">Headphones</string>
+    <string name="model_unknown">Unknown model</string>
+    <string name="close">Close</string>
+    <string name="reconnect">Reconnect</string>
+    <!-- Shown under the battery of the case, which stops reporting once its lid closes. -->
+    <string name="last_known">Last known</string>
+    <string name="find_earbuds">Find earbuds</string>
+    <string name="find_headphones">Find headphones</string>
+    <!-- Only for screen readers. The last two receive one of the others. -->
+    <string name="spoken_level">%1$s %2$d%%</string>
+    <string name="spoken_estimate">%1$s about %2$d%%</string>
+    <string name="spoken_unknown">%1$s unknown</string>
+    <string name="spoken_charging">%1$s charging</string>
+    <string name="spoken_last_known">%1$s, last known</string>
+    <!-- Product names, the same in every language. -->
+    <string name="model_airpods_1" translatable="false">AirPods 1</string>
+    <string name="model_airpods_2" translatable="false">AirPods 2</string>
+    <string name="model_airpods_3" translatable="false">AirPods 3</string>
+    <string name="model_airpods_4" translatable="false">AirPods 4</string>
+    <string name="model_airpods_4_anc" translatable="false">AirPods 4 ANC</string>
+    <string name="model_airpods_5" translatable="false">AirPods 5</string>
+    <string name="model_pro_1" translatable="false">AirPods Pro 1</string>
+    <string name="model_pro_2_lightning" translatable="false">AirPods Pro 2 Lightning</string>
+    <string name="model_pro_2_usb_c" translatable="false">AirPods Pro 2 USB-C</string>
+    <string name="model_pro_3" translatable="false">AirPods Pro 3</string>
+    <string name="model_max_lightning" translatable="false">AirPods Max Lightning</string>
+    <string name="model_max_usb_c" translatable="false">AirPods Max USB-C</string>
+    <string name="model_max_2" translatable="false">AirPods Max 2</string>
+</resources>

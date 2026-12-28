@@ -1,0 +1,17 @@
+<resources>
+    <string name="widget_battery_name">Battery</string>
+    <string name="widget_battery_description">Levels of both earbuds and the case.</string>
+    <string name="widget_control_name">Battery and noise control</string>
+    <string name="widget_control_description">Levels and one tap to change the noise mode.</string>
+    <!-- One letter for the left and the right earbud. -->
+    <string name="widget_left_short">L</string>
+    <string name="widget_right_short">R</string>
+    <string name="widget_connected">Connected</string>
+    <string name="widget_not_connected">Not connected</string>
+    <string name="widget_simulation">Simulation</string>
+    <string name="widget_mode_active">%1$s, active</string>
+    <!-- Numbers for the preview in the widget picker. -->
+    <string name="widget_sample_left" translatable="false">87%</string>
+    <string name="widget_sample_right" translatable="false">82%</string>
+    <string name="widget_sample_case" translatable="false">64%</string>
+</resources>

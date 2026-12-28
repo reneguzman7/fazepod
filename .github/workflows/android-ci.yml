@@ -1,0 +1,315 @@
+name: Android CI
+
+# A branch with a pull request would otherwise build the same commit twice. The notices are Markdown and ship in the app.
+on:
+  push:
+    branches: [main]
+    paths: ['**', '!**.md', 'THIRD_PARTY_NOTICES.md']
+  pull_request:
+    paths: ['**', '!**.md', 'THIRD_PARTY_NOTICES.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash # Adds pipefail, so that tee does not hide a failed build.
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
+    steps:
+      - uses: actions/checkout@v4
+
+      # The app shows its own copies of both files.
+      - name: Check the license texts
+        run: |
+          raw=feature/settings/src/main/res/raw
+          while read -r original copy; do
+            if ! cmp "$original" "$raw/$copy"; then
+              echo "::error::$raw/$copy differs from $original. Copy the original over it."
+              exit 1
+            fi
+          done <<'FILES'
+          LICENSE gpl_3_0.txt
+          THIRD_PARTY_NOTICES.md third_party_notices.txt
+          FILES
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK packages
+        id: sdk
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platforms;android-36" "build-tools;35.0.0"
+
+      # Same debug signature on every run, so that a new APK installs over the previous one.
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/.android/debug.keystore
+          key: fazepod-debug-keystore-v1
+
+      # --continue reports every broken module in one run. The release tests check that the simulator stays off.
+      - name: Tests
+        run: |
+          ./gradlew :core:model:test :core:protocol:test testDebugUnitTest :core:bluetooth:testReleaseUnitTest \
+            --continue 2>&1 | tee -a build.log
+
+      # Also after failed tests, to save a second run.
+      - name: Lint
+        if: ${{ !cancelled() && steps.sdk.outcome == 'success' }}
+        run: ./gradlew lintDebug --continue 2>&1 | tee -a build.log
+
+      - name: Debug APK
+        run: ./gradlew assembleDebug 2>&1 | tee -a build.log
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: fazepod-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      # Only on main, so that no pull request can reach the upload key. The file stays outside the workspace.
+      - name: Prepare the upload key
+        id: key
+        if: github.ref == 'refs/heads/main'
+        env:
+          FAZEPOD_KEYSTORE_BASE64: ${{ secrets.FAZEPOD_KEYSTORE_BASE64 }}
+          FAZEPOD_KEYSTORE_PASSWORD: ${{ secrets.FAZEPOD_KEYSTORE_PASSWORD }}
+          FAZEPOD_KEY_ALIAS: ${{ secrets.FAZEPOD_KEY_ALIAS }}
+          FAZEPOD_KEY_PASSWORD: ${{ secrets.FAZEPOD_KEY_PASSWORD }}
+        run: |
+          missing=()
+          for name in FAZEPOD_KEYSTORE_BASE64 FAZEPOD_KEYSTORE_PASSWORD FAZEPOD_KEY_ALIAS FAZEPOD_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then missing+=("$name"); fi
+          done
+          if [ "${#missing[@]}" -eq 4 ]; then
+            echo "No upload key. The release bundle and APK stay unsigned." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "${#missing[@]}" -gt 0 ]; then
+            echo "::error::Missing secrets: ${missing[*]}. See docs/RELEASE_SIGNING.md"
+            exit 1
+          fi
+          keystore="$RUNNER_TEMP/fazepod-upload.keystore"
+          umask 077
+          if ! printf '%s' "$FAZEPOD_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$keystore"; then
+            echo "::error::FAZEPOD_KEYSTORE_BASE64 is not valid base64"
+            exit 1
+          fi
+          echo "path=$keystore" >> "$GITHUB_OUTPUT"
+
+      # Unsigned without the upload key. Proves that R8 and both packages build, not that the result runs.
+      - name: Release bundle and APK
+        env:
+          FAZEPOD_KEYSTORE_PATH: ${{ steps.key.outputs.path }}
+          FAZEPOD_KEYSTORE_PASSWORD: ${{ steps.key.outputs.path && secrets.FAZEPOD_KEYSTORE_PASSWORD }}
+          FAZEPOD_KEY_ALIAS: ${{ steps.key.outputs.path && secrets.FAZEPOD_KEY_ALIAS }}
+          FAZEPOD_KEY_PASSWORD: ${{ steps.key.outputs.path && secrets.FAZEPOD_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease assembleRelease 2>&1 | tee -a build.log
+
+      - name: Delete the upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fazepod-upload.keystore"
+
+      # The APK is app-release.apk when signed and app-release-unsigned.apk otherwise.
+      - name: Find the release files
+        id: release
+        run: |
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if [ ! -s "$bundle" ]; then echo "::error::$bundle is missing"; exit 1; fi
+          if [ "${#apks[@]}" -ne 1 ]; then echo "::error::Expected one release APK, found ${#apks[@]}"; exit 1; fi
+          echo "bundle=$bundle" >> "$GITHUB_OUTPUT"
+          echo "apk=${apks[0]}" >> "$GITHUB_OUTPUT"
+
+      # R8 renames classes, but its mapping keeps every original name.
+      - name: Check that the release has no simulator
+        env:
+          BUNDLE: ${{ steps.release.outputs.bundle }}
+          APK: ${{ steps.release.outputs.apk }}
+        run: |
+          mapping=app/build/outputs/mapping/release/mapping.txt
+          if [ ! -s "$mapping" ]; then echo "::error::$mapping is missing"; exit 1; fi
+          content="$RUNNER_TEMP/release-content"
+          mkdir -p "$content"
+          unzip -q "$BUNDLE" -d "$content/bundle"
+          unzip -q "$APK" -d "$content/apk"
+
+          # proguard-rules.pro keeps this name. Not finding it means that the search itself is broken.
+          known=SocketLink
+          for place in "$content/bundle" "$content/apk"; do
+            if ! grep -q "$known" "$mapping" || ! grep -rqa --include='*.dex' "$known" "$place"; then
+              echo "::error::$known not found in $place, so this check proves nothing"
+              exit 1
+            fi
+          done
+
+          # The class and the texts of src/debug.
+          debug_only='FakeAirPodsTransport|debug_(simulator|model|disconnect|retry|connect)'
+          if grep -nE "$debug_only" "$mapping" || grep -rlaE "$debug_only" "$content"; then
+            echo "::error::Simulator code reached the release"
+            exit 1
+          fi
+          echo "The release bundle and APK have no simulator." >> "$GITHUB_STEP_SUMMARY"
+
+      # Libraries add their own permissions. The privacy documents depend on this list.
+      - name: Check the final permissions
+        run: |
+          manifest=$(find app/build/intermediates -path '*merged_manifest*' -path '*elease*' -name AndroidManifest.xml | head -1)
+          if [ -z "$manifest" ]; then echo "::error::Merged release manifest not found"; exit 1; fi
+          python3 - "$manifest" <<'PY'
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          name = "{http://schemas.android.com/apk/res/android}name"
+          # Also uses-permission-sdk-23 and any other variant.
+          permissions = sorted({item.get(name) for item in ET.parse(sys.argv[1]).getroot()
+                                if item.tag.startswith("uses-permission")})
+          print("\n".join(permissions))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Permissions of the release\n```text\n" + "\n".join(permissions) + "\n```\n")
+          # Declared by FazePod itself. Without it, the list is incomplete and proves nothing.
+          if "android.permission.BLUETOOTH_SCAN" not in permissions:
+              sys.exit("::error::BLUETOOTH_SCAN is missing from the list")
+          # FazePod promises that it cannot use the internet or sell anything.
+          unexpected = [item for item in permissions if re.search(
+              r"permission\.INTERNET$|vending\.BILLING$|LOCATION|RECORD_AUDIO|CAMERA|CONTACTS|AD_ID|READ_MEDIA|STORAGE|REQUEST_IGNORE_BATTERY|QUERY_ALL", item)]
+          if unexpected:
+              sys.exit("::error::Unexpected permissions: " + ", ".join(unexpected))
+          PY
+
+      # A warning and not a failure, because a library update can add size without being wrong.
+      - name: Measure the packages
+        env:
+          BUNDLE: ${{ steps.release.outputs.bundle }}
+          APK: ${{ steps.release.outputs.apk }}
+        run: |
+          python3 - app/build/outputs/apk/debug/app-debug.apk "$BUNDLE" "$APK" <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os
+          import sys
+
+          print("### Size\n\n| File | MB | Bytes |\n|---|---:|---:|")
+          for path in sys.argv[1:]:
+              size = os.path.getsize(path)
+              print(f"| {os.path.basename(path)} | {size / 1e6:.2f} | {size} |")
+          print("\n1 MB is 1,000,000 bytes. Google Play usually delivers less than the bundle weighs.")
+          if size > 5_000_000:  # The last file is the release APK.
+              print("\n**The release APK exceeds 5 MB.**")
+              print("::warning::The release APK exceeds 5 MB", file=sys.stderr)
+          PY
+
+      # jarsigner also succeeds on an unsigned file, so its answer counts and not its exit code alone.
+      - name: Verify the signatures
+        id: signature
+        if: steps.key.outputs.path != ''
+        env:
+          BUNDLE: ${{ steps.release.outputs.bundle }}
+          APK: ${{ steps.release.outputs.apk }}
+        run: |
+          result=$(jarsigner -verify "$BUNDLE")
+          if [[ "$result" != *"jar verified."* ]]; then
+            echo "::error::The release bundle is not signed"
+            exit 1
+          fi
+          if ! "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"; then
+            echo "::error::The release APK is not signed"
+            exit 1
+          fi
+          # The name that people see in GitHub Releases, such as FazePod-0.7.apk.
+          version=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["elements"][0]["versionName"])' \
+            "$(dirname "$APK")/output-metadata.json")
+          named="$RUNNER_TEMP/FazePod-$version.apk"
+          cp "$APK" "$named"
+          echo "apk=$named" >> "$GITHUB_OUTPUT"
+          echo "verified=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release bundle
+        if: steps.signature.outputs.verified == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fazepod-release-aab
+          path: ${{ steps.release.outputs.bundle }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload signed release APK
+        if: steps.signature.outputs.verified == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fazepod-release-apk
+          path: ${{ steps.signature.outputs.apk }}
+          if-no-files-found: error
+          retention-days: 14
+
+      # Shown on the page of the run, without opening the log.
+      - name: Summarize failures
+        if: failure()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import pathlib
+          import xml.etree.ElementTree as ET
+
+          def section(title, lines):
+              lines = list(dict.fromkeys(lines))
+              if lines:
+                  print(f"### {title}\n\n```text")
+                  print("\n".join(lines[:60]))
+                  print("```\n")
+
+          log = pathlib.Path("build.log")
+          text = log.read_text(errors="replace").splitlines() if log.exists() else []
+          section("Compiler", [line for line in text if line.startswith("e: ")])
+
+          root = pathlib.Path(".")
+          tests = []
+          for path in root.glob("**/build/test-results/**/*.xml"):
+              for case in ET.parse(path).iter("testcase"):
+                  failure = case.find("failure")
+                  if failure is not None:
+                      reason = (failure.get("message") or "").split("\n")[0]
+                      tests.append(f"{case.get('classname')}.{case.get('name')}: {reason}")
+          section("Failed tests", tests)
+
+          issues = []
+          for path in root.glob("**/build/reports/lint-results-debug.xml"):
+              for issue in ET.parse(path).iter("issue"):
+                  if issue.get("severity") in ("Error", "Fatal"):
+                      place = issue.find("location")
+                      where = f"{place.get('file')}:{place.get('line')}" if place is not None else "?"
+                      issues.append(f"{issue.get('id')} {where}: {issue.get('message')}")
+          section("Lint errors", issues)
+
+          start = next((i for i, line in enumerate(text) if line.startswith("* What went wrong")), None)
+          section("Gradle", text[start:start + 25] if start is not None else [])
+          PY
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fazepod-reports
+          path: |
+            build.log
+            **/build/reports/
+            **/build/test-results/
+          if-no-files-found: ignore
+          retention-days: 7

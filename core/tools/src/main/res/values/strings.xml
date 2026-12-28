@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Low battery</string>
+    <string name="tools_alert_title">Low battery</string>
+    <string name="tools_alert_left">Left %1$d%%</string>
+    <string name="tools_alert_right">Right %1$d%%</string>
+    <string name="tools_alert_case">Case %1$d%%</string>
+    <string name="tools_alert_single">Headphones %1$d%%</string>
+</resources>

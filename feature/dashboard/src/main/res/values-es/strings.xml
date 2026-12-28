@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">Conectados</string>
+    <string name="phase_disconnected">Desconectados</string>
+    <string name="phase_bluetooth_off">Bluetooth apagado</string>
+    <string name="phase_connecting">Conectando</string>
+    <string name="phase_retrying">Reconectando</string>
+    <string name="phase_unsupported">Solo batería</string>
+    <string name="simulation_status">Simulación · %1$s</string>
+    <string name="nearby_unconfirmed">Estimación de un par cercano, sin confirmar</string>
+    <string name="charging">Cargando</string>
+    <string name="in_ear">Puesto</string>
+    <string name="not_in_ear">Sin poner</string>
+    <string name="one_in_ear">Hay un auricular puesto</string>
+    <string name="noise_control">Control de ruido</string>
+    <string name="conversation_awareness">Detección de conversación</string>
+    <string name="controls_unsupported">Esta versión de Android bloquea el canal de control. La batería estimada sigue disponible.</string>
+    <string name="notice_off">Los auriculares no aceptaron Desactivado.</string>
+    <string name="notice_not_confirmed">Los auriculares no confirmaron el cambio.</string>
+    <string name="notice_not_worn">Ponte antes un auricular. Hasta entonces ignoran los cambios.</string>
+    <string name="notice_not_worn_single">Póntelos antes. Hasta entonces ignoran los cambios.</string>
+    <string name="worn">Puestos</string>
+    <string name="not_worn">Sin poner</string>
+    <string name="limited_title">Este teléfono Android limita el control activo</string>
+    <string name="limited_api_blocked">Esta versión de Android oculta el canal que cambia los modos. La batería y la ventana emergente siguen funcionando.</string>
+    <string name="limited_stack_rejected">Su Bluetooth no completa la conexión de control. La batería y la ventana emergente siguen funcionando.</string>
+    <string name="spoken_wear_estimate">%1$s, según una estimación</string>
+</resources>

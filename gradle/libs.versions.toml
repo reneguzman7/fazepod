@@ -1,0 +1,24 @@
+[versions]
+agp = "8.10.1"
+kotlin = "2.1.21"
+glance = "1.1.1"
+
+[plugins]
+application = { id = "com.android.application", version.ref = "agp" }
+library = { id = "com.android.library", version.ref = "agp" }
+android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+[libraries]
+material = "androidx.compose.material3:material3:1.3.2"
+activity = "androidx.activity:activity-compose:1.10.1"
+lifecycle = "androidx.lifecycle:lifecycle-runtime-compose:2.9.1"
+coroutines = "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2"
+coroutines-test = "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2"
+# 6.2 needs compileSdk 37 and a newer AGP. It mainly changes field access, which FazePod does not use.
+hiddenapi = "org.lsposed.hiddenapibypass:hiddenapibypass:6.1"
+glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "glance" }
+glance-material3 = { module = "androidx.glance:glance-material3", version.ref = "glance" }
+junit = "junit:junit:4.13.2"
+savedstate = "androidx.savedstate:savedstate:1.3.0"

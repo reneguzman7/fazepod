@@ -1,0 +1,5 @@
+<resources>
+    <!-- System UI picks the light or dark file with its own theme, the same way as for the text. -->
+    <color name="notification_icon">@android:color/system_neutral1_900</color>
+    <color name="notification_mark">#FF0B6B41</color>
+</resources>

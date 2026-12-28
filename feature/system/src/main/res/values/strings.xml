@@ -1,0 +1,7 @@
+<resources>
+    <string name="noise_tile_label">FazePod · Noise</string>
+    <string name="tile_disconnected">Not connected</string>
+    <string name="tile_reconnect">Tap to reconnect</string>
+    <string name="tile_battery_only">Battery only</string>
+    <string name="tile_no_noise_control">Not available</string>
+</resources>

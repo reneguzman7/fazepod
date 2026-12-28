@@ -1,0 +1,42 @@
+<resources>
+    <string name="progress">Step %1$d of %2$d</string>
+    <string name="next">Continue</string>
+    <string name="finish">Finish</string>
+    <string name="skip">Not now</string>
+    <string name="finish_without">Finish without changes</string>
+
+    <string name="bluetooth_title">Allow Bluetooth</string>
+    <string name="bluetooth_reason">FazePod uses Bluetooth to find your AirPods, read their battery and change the noise mode. It does not use it to learn your location.</string>
+    <string name="bluetooth_done">Bluetooth is allowed.</string>
+    <string name="bluetooth_without">Without it, FazePod cannot see your AirPods. You can allow it later in the app.</string>
+    <string name="allow_bluetooth">Allow Bluetooth</string>
+
+    <string name="association_title">Link your AirPods</string>
+    <string name="association_reason">Android can wake FazePod when your AirPods connect, also after a restart. Connect them now and confirm them in the Android window.</string>
+    <string name="association_done">Your AirPods are linked.</string>
+    <string name="association_needs_bluetooth">Allow Bluetooth first, so that FazePod can find them.</string>
+    <string name="association_unsupported">This phone does not offer linking. FazePod works when you open it.</string>
+    <string name="association_without">Without it, you may need to open FazePod to reconnect. You can link them later in Settings.</string>
+    <string name="link_airpods">Link AirPods</string>
+
+    <string name="battery_title">Background use</string>
+    <string name="battery_reason">Some phones close apps to save battery, and FazePod then loses the connection until you open it. You can exclude it from battery optimization.</string>
+    <string name="battery_done">Android does not optimize FazePod.</string>
+    <string name="battery_without">This is optional. If the connection drops with the screen off, come back to this setting.</string>
+    <string name="open_battery_settings">Open battery settings</string>
+
+    <string name="guide_title">On your phone</string>
+    <string name="guide_note">Names can change between versions. If you do not see one, search for it in Settings.</string>
+    <string name="guide_samsung_1">1. In Settings, open Battery and then Background usage limits.</string>
+    <string name="guide_samsung_2">2. Add FazePod to the apps that never sleep.</string>
+    <string name="guide_xiaomi_1">1. In Settings, open Apps, then FazePod, and turn on Autostart.</string>
+    <string name="guide_xiaomi_2">2. In its battery saver option, choose No restrictions.</string>
+    <string name="guide_oppo_1">1. In Settings, open Apps, then FazePod, then its battery usage.</string>
+    <string name="guide_oppo_2">2. Allow background activity and, if it appears, auto launch.</string>
+    <string name="guide_huawei_1">1. In Settings, search for App launch and turn off automatic management for FazePod.</string>
+    <string name="guide_huawei_2">2. In the window that opens, allow Auto-launch and Run in background.</string>
+    <string name="guide_vivo_1">1. In Settings, search for Autostart and allow FazePod.</string>
+    <string name="guide_vivo_2">2. In Battery, open background power consumption and allow FazePod.</string>
+    <string name="guide_generic_1">On Google Pixel and most other phones you usually do not need to change anything.</string>
+    <string name="guide_generic_2">If FazePod stops in the background, find it in the list that opens and choose not to optimize it.</string>
+</resources>

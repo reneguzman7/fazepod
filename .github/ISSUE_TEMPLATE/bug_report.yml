@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work. English or Spanish.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not post the full log. It contains private data. Security problems go through the Security tab.
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Google Pixel 11 Pro, Android 17
+    validations:
+      required: true
+  - type: input
+    id: airpods
+    attributes:
+      label: AirPods model
+      placeholder: AirPods Pro 2 USB-C
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FazePod version and where you got it
+      description: The version is in Settings, About FazePod.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the steps and how long the earbuds had been connected.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Safe diagnostics
+      description: Settings, Advanced, Diagnostics, Export safe diagnostics. Read it before you paste it.
+      render: text

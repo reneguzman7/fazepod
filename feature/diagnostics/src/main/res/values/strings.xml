@@ -1,0 +1,22 @@
+<resources>
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="device">Device</string>
+    <string name="no_selection">Not selected</string>
+    <string name="simulated">Simulated</string>
+    <string name="last_handshake">Last handshake sent   %1$s</string>
+    <string name="resend_handshake">Resend handshake</string>
+    <string name="failure_socket_closed">The connection was closed or refused.</string>
+    <string name="failure_connect_timeout">The earbuds did not accept a connection in time.</string>
+    <string name="failure_handshake_timeout">Connected, but there was no AAP answer for 8 seconds.</string>
+    <string name="failure_unsupported_api">This Android version blocks classic L2CAP.</string>
+    <string name="export_safe">Export safe diagnostics</string>
+    <string name="export_safe_hint">Hides addresses, names and unknown packets.</string>
+    <string name="copy_raw">Copy full log · %1$d</string>
+    <string name="raw_warning">The full log contains private data. Do not post it.</string>
+    <string name="filter_all">All</string>
+    <string name="model_line">Model   %1$s</string>
+    <string name="control_line">Control   %1$s</string>
+    <string name="control_unknown">Not known yet</string>
+    <string name="control_full">Full</string>
+    <string name="control_ble_only">Battery only · %1$s</string>
+</resources>

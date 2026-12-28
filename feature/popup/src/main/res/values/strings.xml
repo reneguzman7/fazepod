@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Battery popup</string>
+    <string name="popup_description">Shows the battery when you open the case with the earbuds inside, or when they connect.</string>
+    <string name="preview">Preview</string>
+    <string name="alias_label">Optional name</string>
+    <string name="alias_placeholder">Bluetooth name</string>
+    <string name="on_lid_open">When the lid opens</string>
+    <string name="on_connect">When they connect</string>
+    <string name="overlay">Show over other apps</string>
+    <string name="overlay_hint">This permission is optional. Outside FazePod, a low power BLE scan runs while the phone is unlocked. Another pair nearby could trigger the popup.</string>
+    <string name="duration">Duration</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animations</string>
+    <string name="battery_pane">Battery levels</string>
+    <string name="nearby">BLE · Nearby device</string>
+    <string name="connected">Connected</string>
+    <string name="inside_only">For now the popup only appears inside FazePod. Turn on Show over other apps to see it anywhere.</string>
+    <string name="customization">Customization</string>
+</resources>

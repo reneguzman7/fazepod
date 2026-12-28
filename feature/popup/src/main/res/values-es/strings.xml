@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Ventana emergente</string>
+    <string name="popup_description">Muestra la batería al abrir el estuche con los auriculares dentro o cuando se conectan.</string>
+    <string name="preview">Vista previa</string>
+    <string name="alias_label">Nombre opcional</string>
+    <string name="alias_placeholder">Nombre de Bluetooth</string>
+    <string name="on_lid_open">Al abrir la tapa</string>
+    <string name="on_connect">Al conectar</string>
+    <string name="overlay">Mostrar sobre otras apps</string>
+    <string name="overlay_hint">El permiso es opcional. Fuera de FazePod se usa un escaneo BLE de bajo consumo con el teléfono desbloqueado. Otro par cercano podría activar el aviso.</string>
+    <string name="duration">Duración</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animaciones</string>
+    <string name="battery_pane">Batería de auriculares</string>
+    <string name="nearby">BLE · Dispositivo cercano</string>
+    <string name="connected">Conectados</string>
+    <string name="inside_only">Por ahora la ventana solo aparece dentro de FazePod. Activa Mostrar sobre otras apps para verla en cualquier parte.</string>
+    <string name="customization">Personalización</string>
+</resources>

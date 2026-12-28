@@ -1,0 +1,28 @@
+<resources>
+    <string name="phase_connected">Connected</string>
+    <string name="phase_disconnected">Disconnected</string>
+    <string name="phase_bluetooth_off">Bluetooth is off</string>
+    <string name="phase_connecting">Connecting</string>
+    <string name="phase_retrying">Reconnecting</string>
+    <string name="phase_unsupported">Battery only</string>
+    <string name="simulation_status">Simulation · %1$s</string>
+    <string name="nearby_unconfirmed">Estimated from a nearby pair, not confirmed</string>
+    <string name="charging">Charging</string>
+    <string name="in_ear">In ear</string>
+    <string name="not_in_ear">Not in ear</string>
+    <string name="one_in_ear">One earbud is in ear</string>
+    <string name="noise_control">Noise control</string>
+    <string name="conversation_awareness">Conversation awareness</string>
+    <string name="controls_unsupported">This Android version blocks the control channel. Battery estimates still work.</string>
+    <string name="notice_off">Off was not accepted.</string>
+    <string name="notice_not_confirmed">The change was not confirmed.</string>
+    <string name="notice_not_worn">Put on an earbud first. They ignore changes until then.</string>
+    <string name="notice_not_worn_single">Put them on first. They ignore changes until then.</string>
+    <string name="worn">Worn</string>
+    <string name="not_worn">Not worn</string>
+    <string name="limited_title">This Android phone limits active control</string>
+    <string name="limited_api_blocked">This Android version hides the channel that changes modes. Battery and the popup keep working.</string>
+    <string name="limited_stack_rejected">Its Bluetooth does not complete the control connection. Battery and the popup keep working.</string>
+    <!-- Spoken after In ear or Not in ear, where the screen shows ≈. -->
+    <string name="spoken_wear_estimate">%1$s, estimated</string>
+</resources>

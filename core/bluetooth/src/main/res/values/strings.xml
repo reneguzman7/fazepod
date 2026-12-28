@@ -1,0 +1,18 @@
+<resources>
+    <string name="notification_channel">Connection</string>
+    <string name="notification_connected">Earbuds connected</string>
+    <string name="notification_stop">Stop</string>
+    <string name="notification_left">Left</string>
+    <string name="notification_right">Right</string>
+    <string name="notification_case_name">Case</string>
+    <string name="notification_headphones">Headphones</string>
+    <!-- Read aloud, and shown where the drawings are not. A comma and one of the states may follow. -->
+    <string name="notification_level">%1$s %2$d%%</string>
+    <string name="notification_estimate">%1$s about %2$d%%</string>
+    <string name="notification_unknown">%1$s unknown</string>
+    <string name="notification_charging">charging</string>
+    <string name="notification_in_ear">in ear</string>
+    <string name="notification_in_ear_estimate">probably in ear</string>
+    <string name="notification_worn">worn</string>
+    <string name="notification_last_known">last known</string>
+</resources>

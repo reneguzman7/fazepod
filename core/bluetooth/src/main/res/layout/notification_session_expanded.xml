@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by System UI. Only RemoteViews classes, and no attribute that needs the theme of the app.
+     The expanded one also names each battery and its state. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false"
+    android:layoutDirection="ltr" android:orientation="horizontal" android:paddingTop="4dp">
+
+    <LinearLayout android:id="@+id/notification_left" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="68dp" android:layout_height="32dp">
+
+            <ImageView android:id="@+id/notification_left_icon" android:layout_width="32dp"
+                android:layout_height="32dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_left_mark" android:layout_width="18dp"
+                android:layout_height="18dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_left_percent" android:layout_width="match_parent"
+            android:layout_height="24sp" android:autoSizeMaxTextSize="16sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+
+        <TextView android:id="@+id/notification_left_name" android:layout_width="match_parent"
+            android:layout_height="18sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+
+        <TextView android:id="@+id/notification_left_detail" android:layout_width="match_parent"
+            android:layout_height="32sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="top|center_horizontal"
+            android:includeFontPadding="false" android:maxLines="2"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/notification_case" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="68dp" android:layout_height="32dp">
+
+            <ImageView android:id="@+id/notification_case_icon" android:layout_width="32dp"
+                android:layout_height="32dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_case_mark" android:layout_width="18dp"
+                android:layout_height="18dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_case_percent" android:layout_width="match_parent"
+            android:layout_height="24sp" android:autoSizeMaxTextSize="16sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+
+        <TextView android:id="@+id/notification_case_name" android:layout_width="match_parent"
+            android:layout_height="18sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+
+        <TextView android:id="@+id/notification_case_detail" android:layout_width="match_parent"
+            android:layout_height="32sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="top|center_horizontal"
+            android:includeFontPadding="false" android:maxLines="2"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/notification_right" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="68dp" android:layout_height="32dp">
+
+            <ImageView android:id="@+id/notification_right_icon" android:layout_width="32dp"
+                android:layout_height="32dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_right_mark" android:layout_width="18dp"
+                android:layout_height="18dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_right_percent" android:layout_width="match_parent"
+            android:layout_height="24sp" android:autoSizeMaxTextSize="16sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+
+        <TextView android:id="@+id/notification_right_name" android:layout_width="match_parent"
+            android:layout_height="18sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+
+        <TextView android:id="@+id/notification_right_detail" android:layout_width="match_parent"
+            android:layout_height="32sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="8sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="top|center_horizontal"
+            android:includeFontPadding="false" android:maxLines="2"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification" />
+    </LinearLayout>
+</LinearLayout>

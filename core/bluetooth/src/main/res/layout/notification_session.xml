@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Drawn by System UI. Only RemoteViews classes, and no attribute that needs the theme of the app.
+     Android 12 and later leave about 48dp here at the normal text size, and more with larger text. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false"
+    android:layoutDirection="ltr" android:orientation="horizontal">
+
+    <LinearLayout android:id="@+id/notification_left" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="54dp" android:layout_height="24dp">
+
+            <ImageView android:id="@+id/notification_left_icon" android:layout_width="24dp"
+                android:layout_height="24dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_left_mark" android:layout_width="14dp"
+                android:layout_height="14dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_left_percent" android:layout_width="match_parent"
+            android:layout_height="20sp" android:autoSizeMaxTextSize="14sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/notification_case" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="54dp" android:layout_height="24dp">
+
+            <ImageView android:id="@+id/notification_case_icon" android:layout_width="24dp"
+                android:layout_height="24dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_case_mark" android:layout_width="14dp"
+                android:layout_height="14dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_case_percent" android:layout_width="match_parent"
+            android:layout_height="20sp" android:autoSizeMaxTextSize="14sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/notification_right" android:layout_width="0dp"
+        android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout android:layout_width="54dp" android:layout_height="24dp">
+
+            <ImageView android:id="@+id/notification_right_icon" android:layout_width="24dp"
+                android:layout_height="24dp" android:layout_gravity="center" android:contentDescription="@null"
+                android:tint="@color/notification_icon" />
+
+            <ImageView android:id="@+id/notification_right_mark" android:layout_width="14dp"
+                android:layout_height="14dp" android:layout_gravity="end|center_vertical"
+                android:contentDescription="@null" android:tint="@color/notification_mark" />
+        </FrameLayout>
+
+        <TextView android:id="@+id/notification_right_percent" android:layout_width="match_parent"
+            android:layout_height="20sp" android:autoSizeMaxTextSize="14sp" android:autoSizeMinTextSize="10sp"
+            android:autoSizeStepGranularity="1sp" android:autoSizeTextType="uniform" android:gravity="center"
+            android:includeFontPadding="false" android:maxLines="1"
+            android:textAppearance="@android:style/TextAppearance.Material.Notification.Title" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,42 @@
+<resources>
+    <string name="progress">Paso %1$d de %2$d</string>
+    <string name="next">Continuar</string>
+    <string name="finish">Terminar</string>
+    <string name="skip">Ahora no</string>
+    <string name="finish_without">Terminar sin cambios</string>
+
+    <string name="bluetooth_title">Permite Bluetooth</string>
+    <string name="bluetooth_reason">FazePod usa Bluetooth para encontrar tus AirPods, leer su batería y cambiar el modo de ruido. No lo usa para saber dónde estás.</string>
+    <string name="bluetooth_done">Bluetooth está permitido.</string>
+    <string name="bluetooth_without">Sin este permiso FazePod no puede ver tus AirPods. Puedes darlo después en la app.</string>
+    <string name="allow_bluetooth">Permitir Bluetooth</string>
+
+    <string name="association_title">Vincula tus AirPods</string>
+    <string name="association_reason">Android puede despertar FazePod cuando se conectan tus AirPods, también tras reiniciar. Conéctalos ahora y confírmalos en la ventana de Android.</string>
+    <string name="association_done">Tus AirPods están vinculados.</string>
+    <string name="association_needs_bluetooth">Permite antes Bluetooth para que FazePod pueda encontrarlos.</string>
+    <string name="association_unsupported">Este teléfono no ofrece la vinculación. FazePod funciona cuando lo abres.</string>
+    <string name="association_without">Sin vincularlos quizá tengas que abrir FazePod para reconectar. Puedes hacerlo después en Ajustes.</string>
+    <string name="link_airpods">Vincular AirPods</string>
+
+    <string name="battery_title">Uso en segundo plano</string>
+    <string name="battery_reason">Algunos teléfonos cierran apps para ahorrar batería y FazePod pierde la conexión hasta que lo abres. Puedes excluirlo de la optimización de batería.</string>
+    <string name="battery_done">Android no optimiza FazePod.</string>
+    <string name="battery_without">Es opcional. Si la conexión se corta con la pantalla apagada, vuelve a este ajuste.</string>
+    <string name="open_battery_settings">Abrir ajustes de batería</string>
+
+    <string name="guide_title">En tu teléfono</string>
+    <string name="guide_note">Los nombres cambian según la versión. Si no ves alguno, búscalo en Ajustes.</string>
+    <string name="guide_samsung_1">1. En Ajustes, abre Batería y luego Límites de uso en segundo plano.</string>
+    <string name="guide_samsung_2">2. Añade FazePod a las apps que nunca se suspenden.</string>
+    <string name="guide_xiaomi_1">1. En Ajustes, abre Aplicaciones, luego FazePod, y activa Inicio automático.</string>
+    <string name="guide_xiaomi_2">2. En su opción de ahorro de batería, elige Sin restricciones.</string>
+    <string name="guide_oppo_1">1. En Ajustes, abre Aplicaciones, luego FazePod y su uso de batería.</string>
+    <string name="guide_oppo_2">2. Permite la actividad en segundo plano y, si aparece, el inicio automático.</string>
+    <string name="guide_huawei_1">1. En Ajustes, busca Inicio de aplicaciones y desactiva la gestión automática de FazePod.</string>
+    <string name="guide_huawei_2">2. En la ventana que se abre, permite el inicio automático y la ejecución en segundo plano.</string>
+    <string name="guide_vivo_1">1. En Ajustes, busca Inicio automático y permite FazePod.</string>
+    <string name="guide_vivo_2">2. En Batería, abre el consumo en segundo plano y permite FazePod.</string>
+    <string name="guide_generic_1">En Google Pixel y en la mayoría de teléfonos no suele hacer falta cambiar nada.</string>
+    <string name="guide_generic_2">Si FazePod se detiene en segundo plano, búscalo en la lista que se abre y elige no optimizarlo.</string>
+</resources>

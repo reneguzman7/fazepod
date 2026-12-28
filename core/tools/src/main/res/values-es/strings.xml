@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Batería baja</string>
+    <string name="tools_alert_title">Batería baja</string>
+    <string name="tools_alert_left">Izquierdo %1$d%%</string>
+    <string name="tools_alert_right">Derecho %1$d%%</string>
+    <string name="tools_alert_case">Estuche %1$d%%</string>
+    <string name="tools_alert_single">Auriculares %1$d%%</string>
+</resources>
