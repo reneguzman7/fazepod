@@ -20,9 +20,9 @@ Every feature is available to everyone.
 
 ## Compatibility
 
-FazePod has been tested on one combination, a **Google Pixel 11 Pro with AirPods Pro 2**. Version 0.6 connected there and changed the four noise modes and conversation awareness. After about 20 minutes the session froze. Version 0.7 includes a fix that has not been confirmed on the phone yet.
+FazePod has been tested on one combination, a **Google Pixel 11 Pro with AirPods Pro 2**. Version 0.7 has been validated there. It includes a fix for the session that froze after about 20 minutes in 0.6.
 
-Everything else is expected from documentation and the work of other projects. If you try another combination, please [tell us](#report-a-problem).
+Everything else is expected from documentation and the work of other projects. If you try another combination, please [tell us](../../issues/new?template=device_compatibility.yml), also when everything works.
 
 | AirPods | Battery | Noise modes | Conversation awareness | Status |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@ The detailed documents are in Spanish: [architecture](docs/architecture.md) and 
 
 1. Open **Settings → Advanced → Diagnostics → Export safe diagnostics** right after the problem.
 2. Read the text. It hides Bluetooth addresses, known device names and the content of unknown messages.
-3. Open an issue and paste it, with your phone, Android version and AirPods model.
+3. Open a [bug report](../../issues/new?template=bug_report.yml) and paste it there.
 
 Never post **Copy full log**. It contains private data.
 

@@ -17,9 +17,9 @@ Todas las funciones están disponibles para todos.
 
 ## Compatibilidad
 
-Solo se ha probado en un **Google Pixel 11 Pro con AirPods Pro 2**. La 0.6 conectó y cambió los cuatro modos y la conversación. A los 20 minutos, más o menos, la sesión se quedó congelada. La 0.7 incluye una corrección que aún no se ha confirmado en el teléfono.
+Solo se ha probado en un **Google Pixel 11 Pro con AirPods Pro 2**. La 0.7 se ha validado ahí. Incluye una corrección para la sesión que en la 0.6 se quedaba congelada a los 20 minutos, más o menos.
 
-Con otros modelos de AirPods y teléfonos con Android 12 o posterior se espera que funcione, pero nadie lo ha probado. El control completo usa una interfaz no pública de Android. Si el teléfono no la permite, FazePod solo estima la batería y lo indica con ≈. No es compatible con Beats y no necesita root.
+Con otros modelos de AirPods y teléfonos con Android 12 o posterior se espera que funcione, pero nadie lo ha probado. Si pruebas otra combinación, [cuéntanoslo](../../issues/new?template=device_compatibility.yml), también si todo funciona. El control completo usa una interfaz no pública de Android. Si el teléfono no la permite, FazePod solo estima la batería y lo indica con ≈. No es compatible con Beats y no necesita root.
 
 ## Privacidad
 
@@ -31,7 +31,7 @@ Todavía no hay una versión pública. Los APK firmados estarán en [Releases](.
 
 ## Informar de un problema
 
-Abre **Ajustes → Avanzado → Diagnóstico → Exportar diagnóstico seguro** justo después del fallo, revisa el texto y pégalo en una incidencia, en inglés o español. No publiques nunca el registro completo, porque contiene datos privados.
+Abre **Ajustes → Avanzado → Diagnóstico → Exportar diagnóstico seguro** justo después del fallo, revisa el texto y pégalo en un [informe de error](../../issues/new?template=bug_report.yml), en inglés o español. No publiques nunca el registro completo, porque contiene datos privados.
 
 ## Licencia y créditos
 
