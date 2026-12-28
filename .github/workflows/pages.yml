@@ -1,0 +1,48 @@
+name: Privacy page
+
+# Publishes docs/PRIVACY_POLICY.md at https://reneguzman7.github.io/fazepod/privacy.html, the address in the app.
+# Needs Settings > Pages > Source: GitHub Actions, once.
+on:
+  push:
+    branches: [main]
+    paths: ['docs/PRIVACY_POLICY.md', 'docs/site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # GitHub Free has no Pages for private repositories, so the job is skipped until this one is public.
+    if: ${{ !github.event.repository.private && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}privacy.html
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the page
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.11.5
+          "$RUNNER_TEMP/venv/bin/python" docs/site/build.py _site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - name: Publish
+        id: deploy
+        uses: actions/deploy-pages@v5

@@ -20,6 +20,6 @@
     <string name="follow_pairs">Follow the pair in use</string>
     <string name="forget_pair">Forget this pair</string>
     <string name="source_url" translatable="false">https://github.com/reneguzman7/fazepod</string>
-    <!-- Public address of docs/PRIVACY_POLICY.md. Empty hides the link. -->
-    <string name="privacy_url" translatable="false"></string>
+    <!-- Published from docs/PRIVACY_POLICY.md by .github/workflows/pages.yml. Empty hides the link. -->
+    <string name="privacy_url">https://reneguzman7.github.io/fazepod/privacy.html</string>
 </resources>

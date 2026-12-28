@@ -18,4 +18,5 @@
     <string name="presence_on">Android activa FazePod al conectar estos AirPods.</string>
     <string name="follow_pairs">Seguir el par en uso</string>
     <string name="forget_pair">Olvidar este par</string>
+    <string name="privacy_url">https://reneguzman7.github.io/fazepod/privacy.html</string>
 </resources>

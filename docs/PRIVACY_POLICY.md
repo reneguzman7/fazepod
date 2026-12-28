@@ -6,7 +6,7 @@
 
 Effective date: December 27, 2026
 
-This policy covers the Android app FazePod (`dev.fazepod.app`), published by [reneguzman7](https://github.com/reneguzman7). It is free and its [source code](https://github.com/reneguzman7/fazepod) is public. Privacy questions: [CONTACT EMAIL].
+This policy covers the Android app FazePod (`dev.fazepod.app`), published by [reneguzman7](https://github.com/reneguzman7). It is free and its [source code](https://github.com/reneguzman7/fazepod) is public. Privacy questions: [fazepod.app@gmail.com](mailto:fazepod.app@gmail.com).
 
 ### Summary
 
@@ -73,7 +73,7 @@ FazePod is an independent app. It is not made, sponsored or approved by Apple In
 
 Fecha de entrada en vigor: 27 de diciembre de 2026
 
-Esta política cubre la aplicación de Android FazePod (`dev.fazepod.app`), publicada por [reneguzman7](https://github.com/reneguzman7). Es gratuita y su [código fuente](https://github.com/reneguzman7/fazepod) es público. Consultas sobre privacidad: [CONTACT EMAIL].
+Esta política cubre la aplicación de Android FazePod (`dev.fazepod.app`), publicada por [reneguzman7](https://github.com/reneguzman7). Es gratuita y su [código fuente](https://github.com/reneguzman7/fazepod) es público. Consultas sobre privacidad: [fazepod.app@gmail.com](mailto:fazepod.app@gmail.com).
 
 ### Resumen
 

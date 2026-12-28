@@ -43,7 +43,7 @@ fun LicensesScreen(onClose: () -> Unit)
 // feature:popup: PopupSettings pierde `pro` y `onUnlock`. Desaparece PopupOptions.effective
 ```
 
-La barra inferior queda con AirPods, Ventana y Ajustes. La app define `source_url` y `privacy_url` como textos no traducibles.
+La barra inferior queda con AirPods, Ventana y Ajustes. La app define `source_url` como texto no traducible y `privacy_url` en los dos idiomas, con la misma dirección.
 
 ## Notificación
 
