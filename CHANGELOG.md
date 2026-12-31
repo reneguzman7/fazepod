@@ -2,7 +2,7 @@
 
 Changes that people who use FazePod can notice. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.7] - Unreleased
+## [0.7] - 2026-12-30
 
 First version prepared for the public. Validated on a Google Pixel 11 Pro with AirPods Pro 2.
 
