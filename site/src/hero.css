@@ -1,0 +1,196 @@
+/* The plot and calibration marks sit behind the real, uncropped screen. */
+#top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: max(700px, calc(100svh - 58px));
+  padding: 136px var(--edge) 90px;
+  background: var(--oled);
+}
+#top:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(ellipse at 76% 50%, var(--card), var(--oled) 65%);
+}
+.intro {
+  position: relative;
+  z-index: 2;
+}
+.intro small {
+  gap: 14px;
+  font-size: clamp(11px, 1vw, 16px);
+}
+.intro small span {
+  color: var(--track);
+}
+h1 {
+  font-size: min(17.6vw, 29vh);
+  line-height: 1.06;
+  margin: 26px 0 20px -0.012em;
+  letter-spacing: -0.04em;
+}
+.intro p {
+  font-size: clamp(21px, 2.3vw, 46px);
+  line-height: 1.22;
+  letter-spacing: -0.05em;
+  color: var(--muted);
+}
+.actions {
+  gap: 14px;
+  margin: 40px 0 28px;
+}
+.actions .btn:not(.primary) {
+  background: var(--oled);
+}
+.stats {
+  color: var(--muted);
+  font-size: clamp(10px, 0.86vw, 15px);
+  letter-spacing: 0.025em;
+}
+.stats span + span:before {
+  content: '·';
+  color: var(--accent);
+  margin: 0 1vw;
+}
+.signal {
+  position: absolute;
+  width: 72%;
+  height: 92%;
+  right: -2%;
+  top: 5%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 0.94;
+  mask-image: linear-gradient(90deg, transparent 8%, black 38%);
+}
+.device {
+  position: absolute;
+  left: 75%;
+  top: 53%;
+  width: min(22vw, 30vh);
+  transform: translate(-50%, -50%) rotate(9deg);
+}
+.phone {
+  position: relative;
+  background: var(--oled);
+  padding: 2.5%;
+  border-radius: 16% / 7.5%;
+  border: 2px solid var(--track);
+  box-shadow:
+    0 0 0 2px var(--control),
+    inset 2px 1px 2px var(--outline),
+    5px 1px 0 var(--control),
+    10px 24px 56px var(--oled);
+}
+.phone img {
+  border-radius: 14% / 6.5%;
+}
+.phone:after,
+.phone:before {
+  content: '';
+  position: absolute;
+  background: var(--oled);
+}
+.phone:before {
+  width: 4.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  top: 4%;
+  left: 47.6%;
+}
+.phone:after {
+  width: 4px;
+  height: 10%;
+  right: -10px;
+  top: 31%;
+  border-radius: 3px;
+  box-shadow: 0 75px 0 var(--track);
+}
+.dial {
+  position: absolute;
+  width: 215%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  border: 1px dashed var(--control);
+  border-radius: 50%;
+}
+.dial:before {
+  content: '';
+  position: absolute;
+  inset: 6%;
+  border: 1px solid var(--control);
+  border-radius: 50%;
+}
+.dial span {
+  position: absolute;
+  top: 17%;
+  left: 12%;
+  color: var(--accent);
+  font: 22px var(--mono);
+}
+.dial span + span {
+  top: 80%;
+  left: 86%;
+}
+.dial span:before {
+  content: '+';
+}
+.figure,
+.explore {
+  position: absolute;
+  bottom: 28px;
+  color: var(--outline);
+  font-size: 11px;
+}
+.figure {
+  right: var(--edge);
+}
+.explore {
+  gap: 10px;
+  left: var(--edge);
+}
+.explore svg {
+  width: 16px;
+  color: var(--accent);
+}
+.ticker {
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--oled);
+  font: 600 15px/58px var(--mono);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker div {
+  display: flex;
+  width: max-content;
+}
+.ticker > div {
+  animation: roll 48s linear infinite;
+}
+.ticker:hover > div {
+  animation-play-state: paused;
+}
+.ticker span {
+  display: flex;
+  align-items: center;
+  gap: 3vw;
+  margin-left: 3vw;
+}
+.ticker span:after {
+  content: '✳';
+  font:
+    24px Inter,
+    sans-serif;
+}
+@keyframes roll {
+  to {
+    transform: translateX(-50%);
+  }
+}

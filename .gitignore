@@ -16,3 +16,7 @@ keystore.properties
 
 # Original screenshots may contain personal device names.
 /WhatsApp*.zip
+
+# Bun and Vite
+/site/node_modules/
+/site/dist/
