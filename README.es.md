@@ -5,9 +5,9 @@
 <p align="center">Batería, control de ruido y pausa automática para tus AirPods en Android.</p>
 <p align="center">
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="GPL-3.0" /></a>
-  <a href="https://github.com/reneguzman7/fazepod/releases/latest"><img src="docs/assets/badges/release.svg" alt="Última versión" /></a>
-  <img src="docs/assets/badges/size.svg" alt="APK ~3.3 MB" />
-  <a href="docs/PRIVACY_POLICY.md"><img src="docs/assets/badges/privacy.svg" alt="Sin permiso INTERNET" /></a>
+  <a href="https://github.com/reneguzman7/fazepod/releases"><img src="docs/assets/badges/release.svg" alt="v0.7.0" /></a>
+  <img src="docs/assets/badges/size.svg" alt="APK 3 331 777 B" />
+  <a href="docs/PRIVACY_POLICY.md#español"><img src="docs/assets/badges/privacy.svg" alt="Sin permiso INTERNET" /></a>
 </p>
 <p align="center"><a href="README.md">English</a></p>
 
@@ -37,14 +37,27 @@ Está prevista una versión para Google Play. Si usa otra clave de firma, tendr�
 - Pausa al quitarte un auricular y, si quieres, reanudación al ponértelo.
 - Ventana con la batería al abrir el estuche o al conectar.
 - Alertas de batería baja y un tono para encontrar un auricular cercano.
+- Inglés y español. Temas claro, oscuro y negro puro.
 
 Todas las funciones están disponibles para todos.
 
 ## Compatibilidad
 
-Solo se ha probado en un **Google Pixel 11 Pro con AirPods Pro 2**. La 0.7 se ha validado ahí. Incluye una corrección para la sesión que en la 0.6 se quedaba congelada a los 20 minutos, más o menos.
+La versión 0.7 se validó en un **Google Pixel 11 Pro con AirPods Pro 2**.
 
-Con otros modelos de AirPods y teléfonos con Android 12 o posterior se espera que funcione, pero nadie lo ha probado. Si pruebas otra combinación, [cuéntanoslo](../../issues/new?template=device_compatibility.yml), también si todo funciona. El control completo usa una interfaz no pública de Android. Si el teléfono no la permite, FazePod solo estima la batería y lo indica con ≈. No es compatible con Beats y no necesita root.
+«Previsto» indica que FazePod reconoce el modelo, pero aún no lo hemos probado físicamente. Si usas otra combinación, [cuéntanos cómo te fue](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml).
+
+| AirPods | Batería | Modos de ruido | Detección de conversación | Estado |
+|---|---|---|---|---|
+| Pro 2 | Sí | Desactivado, cancelación, transparencia, adaptativo | Sí | Probado |
+| Pro 3, AirPods 4 (ANC), AirPods 5, Max 2 | Sí | Desactivado, cancelación, transparencia, adaptativo | Sí | Previsto |
+| Pro 1, Max (1.ª generación) | Sí | Desactivado, cancelación, transparencia | No | Previsto |
+| AirPods 1, 2, 3 y 4 (sin ANC) | Sí | Ninguno | No | Previsto |
+| Beats | No | No | No | No compatible |
+
+El control completo depende de una interfaz Bluetooth no pública de Android. Cuando está disponible, FazePod puede leer la batería exacta, cambiar el modo de ruido y pausar la reproducción automáticamente. Una actualización de Android puede afectar al acceso.
+
+En los demás casos, FazePod estima la batería a partir de señales Bluetooth cercanas. Las estimaciones llevan el símbolo ≈ y pueden corresponder a otro par. No hace falta acceso root.
 
 ## Preguntas frecuentes
 
@@ -54,14 +67,80 @@ FazePod puede hacer sonar los auriculares, pero no el altavoz del estuche. Esa f
 
 ## Privacidad
 
-FazePod no pide el permiso de internet, así que Android no le permite abrir conexiones de red. Lo que lee de los auriculares se procesa en el teléfono. Más detalles en la [política de privacidad](docs/PRIVACY_POLICY.md#español).
+**Sin rastreo.** FazePod procesa los datos de los auriculares en tu teléfono. No usa analítica, telemetría ni SDK de rastreo de terceros. No hay cuentas ni anuncios. La app no declara el permiso `INTERNET`, así que Android le impide abrir conexiones a internet.
+
+**Permisos.** FazePod solo te pide el acceso necesario para las funciones que usas. La reconexión y la ventana sobre otras apps son opcionales. No pide acceso a la ubicación, internet, almacenamiento compartido, contactos ni servicios de accesibilidad.
+
+El APK de distribución declara los siguientes permisos. AndroidX añade los cuatro últimos automáticamente. La mayoría no requieren confirmación.
+
+| Permiso | Para qué sirve |
+|---|---|
+| `BLUETOOTH_SCAN` | Detectar señales de batería y la apertura del estuche. El escaneo usa `neverForLocation`. |
+| `BLUETOOTH_CONNECT` | Mostrar dispositivos emparejados e intercambiar lecturas y órdenes con el par elegido. |
+| `POST_NOTIFICATIONS` | Mostrar el nivel de batería y avisos de batería baja. |
+| `FOREGROUND_SERVICE` | Mantener la sesión Bluetooth al salir de la app. |
+| `FOREGROUND_SERVICE_CONNECTED_DEVICE` | Ejecutar ese servicio para un dispositivo Bluetooth conectado. |
+| `REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE` | Recibir avisos de Android sobre la presencia de los auriculares asociados. |
+| `REQUEST_COMPANION_RUN_IN_BACKGROUND` | Gestionar la reconexión en segundo plano. |
+| `REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND` | Reiniciar el servicio Bluetooth cuando vuelve el par asociado. |
+| `SYSTEM_ALERT_WINDOW` | Mostrar la ventana opcional de batería sobre otras apps. |
+| `WAKE_LOCK` | WorkManager puede mantener activa la CPU durante una tarea. |
+| `ACCESS_NETWORK_STATE` | WorkManager puede consultar la conectividad para programar tareas. No da acceso a internet. |
+| `RECEIVE_BOOT_COMPLETED` | WorkManager puede reprogramar tareas pendientes tras un reinicio. |
+| `dev.fazepod.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX limita los mensajes internos a apps firmadas con la misma clave. |
+
+Tú decides si compartes diagnósticos o abres enlaces en el navegador. Consulta la [política de privacidad](docs/PRIVACY_POLICY.md#español).
+
+## Compilación
+
+Necesitas JDK 21 y el SDK de Android con la plataforma 36 y las herramientas de compilación 35.0.0.
+
+```sh
+./gradlew assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest :core:model:test :core:protocol:test
+./gradlew lintDebug
+```
+
+La versión de depuración incluye un simulador en **Ajustes → Avanzado → Diagnóstico** para trabajar en la interfaz sin auriculares. GitHub Actions ejecuta estas comprobaciones en los cambios de código.
+
+## Estructura del proyecto
+
+| Ruta | Contenido |
+|---|---|
+| `app` | Actividad, navegación e integración |
+| `core/model`, `core/protocol` | Estado y formatos de mensajes en Kotlin puro, sin Android |
+| `core/bluetooth` | Sesión, escaneo, notificación e informe seguro |
+| `core/media`, `core/tools`, `core/design` | Reproducción, búsqueda de auriculares, alertas y tema |
+| `feature/*` | Un módulo por pantalla o componente del sistema |
+
+Consulta los documentos de [arquitectura](docs/architecture.md) y [protocolo](docs/protocol-spec.md).
 
 ## Informar de un problema
 
-Abre **Ajustes → Avanzado → Diagnóstico → Exportar diagnóstico seguro** justo después del fallo, revisa el texto y pégalo en un [informe de error](../../issues/new?template=bug_report.yml), en inglés o español. No publiques nunca el registro completo, porque contiene datos privados.
+1. Abre **Ajustes → Avanzado → Diagnóstico → Exportar diagnóstico seguro** justo después del fallo.
+2. Revisa el texto. Oculta direcciones Bluetooth, nombres de dispositivos conocidos y el contenido de mensajes desconocidos.
+3. Abre un [informe de error](https://github.com/reneguzman7/fazepod/issues/new?template=bug_report.yml) y pega el texto.
 
-## Licencia y créditos
+Nunca publiques el registro completo. Contiene datos privados.
 
-GNU GPL versión 3 (`GPL-3.0-only`), sin ninguna garantía. Consulta [LICENSE](LICENSE). Algunas partes siguen el código de LibrePods, CAPod y pods-battery, como detalla [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## Cómo contribuir
 
-FazePod es un proyecto independiente. No está afiliado a Apple Inc. ni a Google LLC, ni cuenta con su patrocinio o respaldo. AirPods es una marca de Apple Inc., registrada en EE. UU. y en otros países y regiones.
+Consulta [CONTRIBUTING.md](.github/CONTRIBUTING.md). Aceptamos traducciones a nuevos idiomas mediante pull requests.
+
+## Créditos
+
+FazePod se basa en el trabajo de [LibrePods](https://github.com/librepods-org/librepods), [CAPod](https://github.com/d4rken-org/capod) y [pods-battery](https://github.com/paulheyes-wq/pods-battery) sobre la comunicación de los AirPods. Algunas partes siguen su código. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) detalla cuáles y enumera las bibliotecas utilizadas. Ninguno de esos proyectos respalda FazePod.
+
+## Apoyar el proyecto
+
+Si usas FazePod con un teléfono o unos auriculares aún sin probar, un [informe de compatibilidad](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml) ayuda a otras personas a saber qué esperar.
+
+## Licencia
+
+Copyright (C) 2026 Los autores de FazePod
+
+FazePod es software libre. Puedes redistribuirlo y modificarlo según la versión 3 de la Licencia Pública General de GNU (`GPL-3.0-only`). Se distribuye sin garantía. Consulta el texto completo en [LICENSE](LICENSE).
+
+## Marcas comerciales
+
+FazePod es un proyecto independiente. No está afiliado a Apple Inc. ni a Google LLC, y ninguna de las dos empresas lo patrocina o respalda. AirPods es una marca de Apple Inc., registrada en Estados Unidos y otros países y regiones.

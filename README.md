@@ -5,9 +5,9 @@
 <p align="center">Battery levels, noise control and automatic pause for AirPods on Android.</p>
 <p align="center">
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="GPL-3.0" /></a>
-  <a href="https://github.com/reneguzman7/fazepod/releases/latest"><img src="docs/assets/badges/release.svg" alt="Latest release" /></a>
-  <img src="docs/assets/badges/size.svg" alt="APK ~3.3 MB" />
-  <a href="docs/PRIVACY_POLICY.md"><img src="docs/assets/badges/privacy.svg" alt="Zero INTERNET permission" /></a>
+  <a href="https://github.com/reneguzman7/fazepod/releases"><img src="docs/assets/badges/release.svg" alt="v0.7.0" /></a>
+  <img src="docs/assets/badges/size.svg" alt="APK 3 331 777 B" />
+  <a href="docs/PRIVACY_POLICY.md#english"><img src="docs/assets/badges/privacy.svg" alt="Zero INTERNET permission" /></a>
 </p>
 <p align="center"><a href="README.es.md">Español</a></p>
 
@@ -43,24 +43,21 @@ Every feature is available to everyone.
 
 ## Compatibility
 
-FazePod has been tested on one combination, a **Google Pixel 11 Pro with AirPods Pro 2**. Version 0.7 has been validated there. It includes a fix for the session that froze after about 20 minutes in 0.6.
+Version 0.7 was validated on a **Google Pixel 11 Pro with AirPods Pro 2**.
 
-Everything else is expected from documentation and the work of other projects. If you try another combination, please [tell us](../../issues/new?template=device_compatibility.yml), also when everything works.
+“Expected” means FazePod recognizes the model, but we haven’t tested it on hardware. If you try another combination, [tell us how it went](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml).
 
 | AirPods | Battery | Noise modes | Conversation awareness | Status |
 |---|---|---|---|---|
 | Pro 2 | Yes | Off, cancellation, transparency, adaptive | Yes | Tested |
-| Pro 3, AirPods 4 with ANC, AirPods 5, Max 2 | Yes | Off, cancellation, transparency, adaptive | Yes | Expected |
-| Pro 1, Max | Yes | Off, cancellation, transparency | No | Expected |
-| AirPods 1, 2, 3 and 4 | Yes | None | No | Expected |
+| Pro 3, AirPods 4 (ANC), AirPods 5, Max 2 | Yes | Off, cancellation, transparency, adaptive | Yes | Expected |
+| Pro 1, Max (1st generation) | Yes | Off, cancellation, transparency | No | Expected |
+| AirPods 1, 2, 3 and 4 (without ANC) | Yes | None | No | Expected |
 | Beats | No | No | No | Not supported |
 
-FazePod installs on Android 12 or later. What you get there depends on the phone:
+Full control depends on a non-public Android Bluetooth interface. When it’s available, FazePod can read exact battery levels, change noise modes and pause playback automatically. An Android update can affect access.
 
-- **Full control.** Exact battery, noise modes, automatic pause, alerts and the notification. It needs a classic Bluetooth channel that Android does not offer to apps, so FazePod opens it through a non-public interface. An Android update can break it. The LibrePods and pods-battery documentation describes problems with this channel before Android 17, so earlier versions may end up with battery only.
-- **Battery only.** When the phone does not allow the channel, FazePod estimates the battery from the signals that the case and earbuds broadcast. Estimates carry a ≈ and can come from another pair nearby.
-
-FazePod does not need root.
+Otherwise, FazePod estimates battery levels from nearby Bluetooth broadcasts. Estimates are marked with ≈ and may come from another pair. No root access is required.
 
 ## FAQ
 
@@ -70,9 +67,29 @@ FazePod can play a tone on the earbuds, but it cannot ring the case speaker. Tha
 
 ## Privacy
 
-FazePod does not ask for the internet permission, so Android does not let it open network connections. What it reads from your earbuds is processed on the phone. There are no accounts, ads or analytics.
+**No tracking.** FazePod processes earbud data on your phone. It has no analytics, telemetry, third-party tracking SDKs, accounts or ads. The app declares no `INTERNET` permission, so Android prevents it from opening internet connections.
 
-Two things leave the app only when you ask: the diagnostics that you export, and links that open in your browser. The stores and websites where you download FazePod have their own policies. More in the [privacy policy](docs/PRIVACY_POLICY.md).
+**Permissions.** FazePod asks you only for access needed by the features you use. Reconnection and display over other apps are optional. It requests no location, internet, shared storage, contacts or accessibility access.
+
+The release APK declares the following permissions. AndroidX adds the last four automatically. Most permissions do not show a prompt.
+
+| Permission | Purpose |
+|---|---|
+| `BLUETOOTH_SCAN` | Detect nearby battery broadcasts and case openings. Scans use `neverForLocation`. |
+| `BLUETOOTH_CONNECT` | List paired devices and exchange readings and commands with the selected pair. |
+| `POST_NOTIFICATIONS` | Show battery status and low battery alerts. |
+| `FOREGROUND_SERVICE` | Keep the Bluetooth session active when you leave the app. |
+| `FOREGROUND_SERVICE_CONNECTED_DEVICE` | Run that service for a connected Bluetooth device. |
+| `REQUEST_OBSERVE_COMPANION_DEVICE_PRESENCE` | Receive Android presence events for the earbuds you associate. |
+| `REQUEST_COMPANION_RUN_IN_BACKGROUND` | Handle reconnection in the background. |
+| `REQUEST_COMPANION_START_FOREGROUND_SERVICES_FROM_BACKGROUND` | Restart the Bluetooth service when the associated pair returns. |
+| `SYSTEM_ALERT_WINDOW` | Show the optional battery popup over other apps. |
+| `WAKE_LOCK` | WorkManager can keep the CPU awake while a task runs. |
+| `ACCESS_NETWORK_STATE` | WorkManager can check connectivity for task scheduling. This grants no internet access. |
+| `RECEIVE_BOOT_COMPLETED` | WorkManager can reschedule pending tasks after a reboot. |
+| `dev.fazepod.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | AndroidX restricts internal broadcasts to apps signed with the same key. |
+
+You choose whether to share diagnostics or open links in your browser. See the [privacy policy](docs/PRIVACY_POLICY.md#english).
 
 ## Build
 
@@ -84,7 +101,7 @@ You need JDK 21 and the Android SDK with platform 36 and build tools 35.0.0.
 ./gradlew lintDebug
 ```
 
-The debug build has a simulator in **Settings → Advanced → Diagnostics**, so you can work on the interface without earbuds. GitHub Actions runs the same steps on every change.
+The debug build has a simulator in **Settings → Advanced → Diagnostics**, so you can work on the interface without earbuds. GitHub Actions runs the same steps on code changes.
 
 ## Project structure
 
@@ -102,13 +119,13 @@ The detailed documents are in Spanish: [architecture](docs/architecture.md) and 
 
 1. Open **Settings → Advanced → Diagnostics → Export safe diagnostics** right after the problem.
 2. Read the text. It hides Bluetooth addresses, known device names and the content of unknown messages.
-3. Open a [bug report](../../issues/new?template=bug_report.yml) and paste it there.
+3. Open a [bug report](https://github.com/reneguzman7/fazepod/issues/new?template=bug_report.yml) and paste it there.
 
 Never post **Copy full log**. It contains private data.
 
 ## Contributing
 
-See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Reports from phones and models that nobody has tested are the most useful help right now.
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md). Pull requests with translations into new languages are welcome.
 
 ## Credits
 
@@ -116,11 +133,7 @@ FazePod exists thanks to the public work of [LibrePods](https://github.com/libre
 
 ## Support the project
 
-FazePod is free and has no paid features. A report from an untested phone or model helps as much as anything else.
-
-<!-- Uncomment when the accounts exist, and fill in .github/FUNDING.yml too.
-You can also support its development on [Buy Me a Coffee](https://buymeacoffee.com/USER) or [Ko-fi](https://ko-fi.com/USER).
--->
+If you use FazePod on an untested phone or pair of earbuds, a [compatibility report](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml) helps other users know what to expect.
 
 ## License
 
