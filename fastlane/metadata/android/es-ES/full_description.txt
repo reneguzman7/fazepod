@@ -1,0 +1,27 @@
+Con FazePod puedes consultar la batería de tus AirPods y decidir cuánto ruido del entorno quieres oír en Android 12 o posterior. Todas las funciones son gratuitas y no necesitas acceso root.
+
+Batería y reproducción
+
+- Consulta la batería de cada auricular y del estuche en la app, en una notificación o en dos widgets de la pantalla de inicio.
+- Al abrir el estuche o conectar los AirPods, una ventana emergente muestra la batería. Si el estuche deja de enviar datos, FazePod muestra el último nivel conocido.
+- Recibe avisos de batería baja y reproduce un tono para encontrar un auricular cercano. Quítate ambos auriculares antes de reproducir el tono.
+- La música se pausa al quitarte un auricular. Si quieres, se reanuda al volver a ponértelo.
+
+Control de ruido
+
+- Cambia entre los modos desactivado, transparencia, adaptativo y cancelación de ruido desde la app o con un botón de Ajustes rápidos. Los modos disponibles dependen del modelo.
+- Activa la detección de conversación para que el volumen baje cuando empieces a hablar.
+
+Aspecto e idiomas
+
+Elige entre los temas claro, oscuro y negro puro. FazePod está disponible en inglés, español, alemán, portugués de Brasil, chino simplificado, francés e italiano.
+
+Privacidad
+
+FazePod es software libre con licencia GPL-3.0-only. Procesa los datos en tu teléfono y no solicita el permiso INTERNET. No hay anuncios, analíticas ni cuentas. FazePod declara BLUETOOTH_SCAN con la opción neverForLocation para detectar señales Bluetooth cercanas sin usarlas para determinar tu ubicación.
+
+Compatibilidad
+
+Las primeras pruebas se realizaron en un Google Pixel 11 Pro con AirPods Pro 2. El control completo requiere un canal Bluetooth clásico al que se accede mediante una interfaz no pública de Android. Si el teléfono bloquea ese canal, FazePod pasa automáticamente a estimar la batería a partir de señales Bluetooth de bajo consumo (BLE). El símbolo ≈ indica una estimación, que podría corresponder a otro par cercano.
+
+FazePod se basa en las investigaciones de LibrePods, CAPod y pods-battery sobre el protocolo de los AirPods.

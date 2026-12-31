@@ -1,0 +1,27 @@
+FazePod lets you check your AirPods battery and control how much of your surroundings you hear on Android 12 or later. All features are free. No root access is required.
+
+Battery and playback
+
+- Check the battery of each earbud and the case in the app, in a notification or on two home screen widgets.
+- See a battery popup when you open the case or connect your AirPods. If the case stops reporting, FazePod shows its last known level.
+- Get low battery alerts and play a tone to find a nearby earbud. Take both earbuds out of your ears before playing the tone.
+- Pause playback automatically when you remove an earbud. You can also resume playback when you put it back.
+
+Noise control
+
+- Switch between Off, Transparency, Adaptive and Noise Cancellation in the app or from a Quick Settings tile. Available modes depend on your model.
+- Turn on Conversation Awareness to lower the volume when you start speaking.
+
+Appearance and languages
+
+Choose a light, dark or pure black theme. FazePod is available in English, Spanish, German, Brazilian Portuguese, Simplified Chinese, French and Italian.
+
+Privacy
+
+FazePod is free software licensed under GPL-3.0-only. It processes data on your phone and does not request the INTERNET permission. There are no ads, analytics or accounts. FazePod declares BLUETOOTH_SCAN with neverForLocation to detect nearby Bluetooth signals without using them to determine your location.
+
+Compatibility
+
+FazePod was first tested on a Google Pixel 11 Pro with AirPods Pro 2. Full control requires a classic Bluetooth channel accessed through a non-public Android interface. If your phone blocks that channel, FazePod automatically falls back to battery estimates from Bluetooth Low Energy (BLE) broadcasts. The ≈ symbol marks estimates, which can come from another pair nearby.
+
+FazePod draws on the AirPods protocol research of LibrePods, CAPod and pods-battery.

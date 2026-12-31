@@ -1,0 +1,7 @@
+FazePod 0.7.0 is the first public release.
+
+- Check earbud and case battery levels in a notification, widgets or a popup.
+- Change noise modes from Quick Settings and enable Conversation Awareness.
+- Pause automatically when you remove an earbud.
+- Get low battery alerts and play a tone to find a nearby earbud.
+- FazePod now reconnects if the session stops responding after about 20 minutes.

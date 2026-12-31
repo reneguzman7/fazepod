@@ -1,0 +1,7 @@
+FazePod 0.7.0 es la primera versión pública.
+
+- Consulta la batería de los auriculares y del estuche en una notificación, en widgets o en una ventana emergente.
+- Cambia el modo de ruido desde Ajustes rápidos y activa la detección de conversación.
+- Pausa la música al quitarte un auricular.
+- Recibe avisos de batería baja y localiza un auricular cercano con un tono.
+- FazePod vuelve a conectarse si la sesión deja de responder al cabo de unos 20 minutos.
