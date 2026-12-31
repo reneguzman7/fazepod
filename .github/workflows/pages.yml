@@ -1,11 +1,17 @@
-name: Privacy page
+name: FazePod Pages
 
-# Publishes docs/PRIVACY_POLICY.md at https://reneguzman7.github.io/fazepod/privacy.html, the address in the app.
-# Needs Settings > Pages > Source: GitHub Actions, once.
+# Settings > Pages > Source: GitHub Actions. Android links directly to /fazepod/privacy.html.
 on:
   push:
     branches: [main]
-    paths: ['docs/PRIVACY_POLICY.md', 'docs/site/**', '.github/workflows/pages.yml']
+    paths:
+      - 'site/**'
+      - 'docs/PRIVACY_POLICY.md'
+      - 'docs/assets/**'
+      - 'README.md'
+      - 'README.es.md'
+      - 'core/design/src/main/kotlin/dev/fazepod/design/Palette.kt'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -16,8 +22,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
   publish:
-    # GitHub Free has no Pages for private repositories, so the job is skipped until this one is public.
+    needs: build
     if: ${{ !github.event.repository.private && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -27,22 +52,8 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}privacy.html
+      url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-
-      - name: Build the page
-        run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install --quiet markdown==3.11.5
-          "$RUNNER_TEMP/venv/bin/python" docs/site/build.py _site
-
       - uses: actions/configure-pages@v6
-
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-
-      - name: Publish
-        id: deploy
+      - id: deploy
         uses: actions/deploy-pages@v5
