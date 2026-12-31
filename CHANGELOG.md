@@ -18,7 +18,7 @@ First version prepared for the public. Validated on a Google Pixel 11 Pro with A
 - Last known battery of the case after the earbuds stop reporting it.
 - Safe diagnostics to share in a report, without Bluetooth addresses, known device names or the content of unknown messages.
 - Licenses and privacy policy in **About FazePod**.
-- English and Spanish. Light, dark and pure black themes.
+- English, Spanish, German, Brazilian Portuguese, Simplified Chinese, French and Italian. Light, dark and pure black themes.
 
 ### Changed
 

@@ -6,7 +6,7 @@
 <p align="center">
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="GPL-3.0" /></a>
   <a href="https://github.com/reneguzman7/fazepod/releases"><img src="docs/assets/badges/release.svg" alt="v0.7.0" /></a>
-  <img src="docs/assets/badges/size.svg" alt="APK 3 331 777 B" />
+  <img src="docs/assets/badges/size.svg" alt="APK ~3.3 MB" />
   <a href="docs/PRIVACY_POLICY.md#español"><img src="docs/assets/badges/privacy.svg" alt="Sin permiso INTERNET" /></a>
 </p>
 <p align="center"><a href="README.md">English</a></p>
@@ -37,7 +37,7 @@ Está prevista una versión para Google Play. Si usa otra clave de firma, tendr�
 - Pausa al quitarte un auricular y, si quieres, reanudación al ponértelo.
 - Ventana con la batería al abrir el estuche o al conectar.
 - Alertas de batería baja y un tono para encontrar un auricular cercano.
-- Inglés y español. Temas claro, oscuro y negro puro.
+- Inglés, español, alemán, portugués de Brasil, chino simplificado, francés e italiano. Temas claro, oscuro y negro puro.
 
 Todas las funciones están disponibles para todos.
 

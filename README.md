@@ -6,7 +6,7 @@
 <p align="center">
   <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="GPL-3.0" /></a>
   <a href="https://github.com/reneguzman7/fazepod/releases"><img src="docs/assets/badges/release.svg" alt="v0.7.0" /></a>
-  <img src="docs/assets/badges/size.svg" alt="APK 3 331 777 B" />
+  <img src="docs/assets/badges/size.svg" alt="APK ~3.3 MB" />
   <a href="docs/PRIVACY_POLICY.md#english"><img src="docs/assets/badges/privacy.svg" alt="Zero INTERNET permission" /></a>
 </p>
 <p align="center"><a href="README.es.md">Español</a></p>
@@ -37,7 +37,7 @@ A Google Play release is planned. If it uses a different signing key, uninstall 
 - Pause when you take an earbud out and, if you want, resume when you put it back.
 - A battery popup when you open the case or connect.
 - Low battery alerts, and a tone to find an earbud nearby.
-- English and Spanish. Light, dark and pure black themes.
+- English, Spanish, German, Brazilian Portuguese, Simplified Chinese, French and Italian. Light, dark and pure black themes.
 
 Every feature is available to everyone.
 
