@@ -1,0 +1,247 @@
+name: Android release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag (e.g. v0.7.0)
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANDROID_USER_HOME: /home/runner/.android
+      APK: app/build/outputs/apk/release/app-release.apk
+      BUNDLE: app/build/outputs/bundle/release/app-release.aab
+    outputs:
+      commit: ${{ steps.source.outputs.commit }}
+    steps:
+      - name: Require signing secrets and a version tag
+        env:
+          FAZEPOD_KEYSTORE_BASE64: ${{ secrets.FAZEPOD_KEYSTORE_BASE64 }}
+          FAZEPOD_KEYSTORE_PASSWORD: ${{ secrets.FAZEPOD_KEYSTORE_PASSWORD }}
+          FAZEPOD_KEY_ALIAS: ${{ secrets.FAZEPOD_KEY_ALIAS }}
+          FAZEPOD_KEY_PASSWORD: ${{ secrets.FAZEPOD_KEY_PASSWORD }}
+        run: |
+          missing=()
+          for name in FAZEPOD_KEYSTORE_BASE64 FAZEPOD_KEYSTORE_PASSWORD FAZEPOD_KEY_ALIAS FAZEPOD_KEY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then missing+=("$name"); fi
+          done
+          if (( ${#missing[@]} )); then
+            echo "::error::Missing signing secrets: ${missing[*]}"
+            exit 1
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-+][0-9A-Za-z.+-]+)?$ ]]; then
+            echo "::error::Expected a version tag such as v0.7.0"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          persist-credentials: false
+
+      - name: Record the tagged commit
+        id: source
+        run: |
+          commit=$(git rev-parse HEAD)
+          if [[ "$GITHUB_EVENT_NAME" == push && "$commit" != "$GITHUB_SHA" ]]; then
+            echo "::error::The tag moved after the push"
+            exit 1
+          fi
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "platforms;android-36" "build-tools;35.0.0"
+
+      - name: Prepare the upload key
+        env:
+          FAZEPOD_KEYSTORE_BASE64: ${{ secrets.FAZEPOD_KEYSTORE_BASE64 }}
+        run: |
+          umask 077
+          printf '%s' "$FAZEPOD_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/fazepod-upload.keystore"
+          test -s "$RUNNER_TEMP/fazepod-upload.keystore"
+
+      - name: Build signed APK and bundle
+        env:
+          FAZEPOD_KEYSTORE_PATH: ${{ runner.temp }}/fazepod-upload.keystore
+          FAZEPOD_KEYSTORE_PASSWORD: ${{ secrets.FAZEPOD_KEYSTORE_PASSWORD }}
+          FAZEPOD_KEY_ALIAS: ${{ secrets.FAZEPOD_KEY_ALIAS }}
+          FAZEPOD_KEY_PASSWORD: ${{ secrets.FAZEPOD_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease bundleRelease
+
+      - name: Delete the upload key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/fazepod-upload.keystore"
+
+      - name: Verify both signatures
+        run: |
+          test -s "$APK"
+          test -s "$BUNDLE"
+          result=$(jarsigner -verify "$BUNDLE")
+          if [[ "$result" != *"jar verified."* ]]; then
+            echo "::error::The release bundle is not signed"
+            exit 1
+          fi
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$APK"
+
+      # R8 renames classes, but its mapping keeps every original name.
+      - name: Check that the release has no simulator
+        run: |
+          mapping=app/build/outputs/mapping/release/mapping.txt
+          if [ ! -s "$mapping" ]; then echo "::error::$mapping is missing"; exit 1; fi
+          content="$RUNNER_TEMP/release-content"
+          mkdir -p "$content"
+          unzip -q "$BUNDLE" -d "$content/bundle"
+          unzip -q "$APK" -d "$content/apk"
+
+          # proguard-rules.pro keeps this name. Not finding it means that the search itself is broken.
+          known=SocketLink
+          for place in "$content/bundle" "$content/apk"; do
+            if ! grep -q "$known" "$mapping" || ! grep -rqa --include='*.dex' "$known" "$place"; then
+              echo "::error::$known not found in $place, so this check proves nothing"
+              exit 1
+            fi
+          done
+
+          # The class and the texts of src/debug.
+          debug_only='FakeAirPodsTransport|debug_(simulator|model|disconnect|retry|connect)'
+          if grep -nE "$debug_only" "$mapping" || grep -rlaE "$debug_only" "$content"; then
+            echo "::error::Simulator code reached the release"
+            exit 1
+          fi
+          echo "The release bundle and APK have no simulator." >> "$GITHUB_STEP_SUMMARY"
+
+      # Libraries add their own permissions. The privacy documents depend on this list.
+      - name: Check the final permissions
+        run: |
+          manifest="$RUNNER_TEMP/AndroidManifest.xml"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$APK" > "$manifest"
+          python3 - "$manifest" <<'PY'
+          import os
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          name = "{http://schemas.android.com/apk/res/android}name"
+          # Also uses-permission-sdk-23 and any other variant.
+          permissions = sorted({item.get(name) for item in ET.parse(sys.argv[1]).getroot()
+                                if item.tag.startswith("uses-permission")})
+          print("\n".join(permissions))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write("### Permissions of the release\n```text\n" + "\n".join(permissions) + "\n```\n")
+          # Declared by FazePod itself. Without it, the list is incomplete and proves nothing.
+          if "android.permission.BLUETOOTH_SCAN" not in permissions:
+              sys.exit("::error::BLUETOOTH_SCAN is missing from the list")
+          # FazePod promises that it cannot use the internet or sell anything.
+          unexpected = [item for item in permissions if re.search(
+              r"permission\.INTERNET$|vending\.BILLING$|LOCATION|RECORD_AUDIO|CAMERA|CONTACTS|AD_ID|READ_MEDIA|STORAGE|REQUEST_IGNORE_BATTERY|QUERY_ALL", item)]
+          if unexpected:
+              sys.exit("::error::Unexpected permissions: " + ", ".join(unexpected))
+          PY
+
+      - name: Prepare APK, checksum and release notes
+        run: |
+          mkdir dist
+          mv "$APK" "dist/fazepod-$TAG-release.apk"
+          cd dist
+          sha256sum "fazepod-$TAG-release.apk" > "fazepod-$TAG-release.apk.sha256"
+          python3 - <<'PY'
+          import os
+          import re
+          from pathlib import Path
+
+          version = os.environ["TAG"][1:]
+          changelog = Path("../CHANGELOG.md")
+          if changelog.exists():
+              sections = re.split(r"^##[ \t]+", changelog.read_text(), flags=re.M)
+              versions = [version]
+              if re.fullmatch(r"\d+\.\d+\.0", version):
+                  versions.append(version[:-2])  # v0.7.0 was documented as [0.7].
+              for candidate in versions:
+                  for section in sections[1:]:
+                      heading, _, body = section.partition("\n")
+                      if re.match(r"\[?v?" + re.escape(candidate) + r"\]?(?:\s|$)", heading) and body.strip():
+                          Path("notes.md").write_text(body.strip() + "\n")
+                          raise SystemExit
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fazepod-release-aab
+          path: ${{ env.BUNDLE }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-files
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-files
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BUILD_COMMIT: ${{ needs.build.outputs.commit }}
+        run: |
+          apk="fazepod-$TAG-release.apk"
+          sha256sum --check "$apk.sha256"
+          remote=$(gh api "repos/$GH_REPO/commits/refs/tags/$TAG" --jq .sha)
+          if [[ "$remote" != "$BUILD_COMMIT" ]]; then
+            echo "::error::The tag no longer points to the signed build"
+            exit 1
+          fi
+          if [[ ! -s notes.md ]]; then
+            gh api --method POST "repos/$GH_REPO/releases/generate-notes" \
+              -f tag_name="$TAG" --jq .body > notes.md
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$apk" "$apk.sha256" --clobber
+            gh release edit "$TAG" --title "FazePod $TAG" --notes-file notes.md --draft=false
+          else
+            gh release create "$TAG" --verify-tag --title "FazePod $TAG" \
+              --notes-file notes.md "$apk" "$apk.sha256"
+          fi
