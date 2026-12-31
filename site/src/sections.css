@@ -232,8 +232,27 @@ footer {
   overflow: hidden;
 }
 footer > div {
+  position: relative;
+  z-index: 1;
   flex-wrap: wrap;
-  gap: 26px;
+  gap: 4px 18px;
+}
+footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: 4px;
+  gap: 4px;
+}
+footer a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+footer a svg {
+  color: var(--accent);
+  pointer-events: none;
 }
 footer a:last-child {
   margin-left: auto;

@@ -455,11 +455,24 @@ function App() {
       </main>
       <footer>
         <div>
-          <a href={policy}>{nav[2]}</a>
-          <a href={repo}>GitHub</a>
-          <a href={repo + '/releases'}>Releases</a>
-          <a href={repo + '/blob/main/CHANGELOG.md'}>{t('Changelog', 'Cambios')}</a>
-          <a href={repo + '/blob/main/LICENSE'}>{t('License', 'Licencia')} (GPL-3.0)</a>
+          {[
+            [nav[2], policy],
+            ['GitHub', repo],
+            ['Releases', repo + '/releases'],
+            [t('Changelog', 'Cambios'), repo + '/blob/main/CHANGELOG.md'],
+            [t('License', 'Licencia') + ' (GPL-3.0)', repo + '/blob/main/LICENSE'],
+          ].map(([label, href]) => (
+            <a
+              key={href}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label + t(' (opens in a new tab)', ' (abre en otra pestaña)')}
+            >
+              {label}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ))}
           <a href="#top" aria-label={t('Back to top', 'Volver arriba')}>
             <ArrowUp />
           </a>
