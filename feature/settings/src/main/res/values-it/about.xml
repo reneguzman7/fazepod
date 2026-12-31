@@ -1,0 +1,21 @@
+<resources>
+    <string name="about_title">Informazioni su FazePod</string>
+    <string name="about_version">Versione %1$s</string>
+    <string name="about_free">Gratis, senza pubblicità né acquisti.</string>
+    <string name="about_copyright">Copyright © 2026 The FazePod authors</string>
+    <string name="about_gpl">FazePod è software libero. Puoi ridistribuirlo e modificarlo secondo i termini della GNU General Public License versione 3. Il testo integrale in inglese è disponibile in Licenze.</string>
+    <string name="about_no_warranty">Questo programma è fornito SENZA ALCUNA GARANZIA, nei limiti consentiti dalla legge. Per i dettagli consulta le sezioni da 15 a 17 della licenza.</string>
+    <string name="about_source">Codice sorgente</string>
+    <string name="about_link_failed">Nessuna app su questo telefono può aprire %1$s.</string>
+    <string name="about_credits_title">Riconoscimenti</string>
+    <string name="about_credits">FazePod si basa sul lavoro pubblico di LibrePods, CAPod e pods-battery sulla comunicazione degli AirPods. Gli avvisi sono disponibili in Licenze. Questi progetti non partecipano a FazePod né lo sostengono.</string>
+    <string name="trademark_notice">FazePod è un\'app indipendente. Non è affiliata ad Apple Inc. né sponsorizzata o approvata da Apple Inc. AirPods è un marchio di Apple Inc. registrato negli Stati Uniti e in altri Paesi e regioni.</string>
+    <string name="privacy">Informativa sulla privacy</string>
+    <string name="licenses">Licenze</string>
+    <string name="license_intro">Tocca un documento per leggerlo. I testi sono in inglese.</string>
+    <string name="license_gpl">FazePod · GNU GPL versione 3</string>
+    <string name="license_notices">Avvisi di terze parti</string>
+    <string name="license_apache">Librerie · Licenza Apache 2.0</string>
+    <string name="license_shown">Espanso</string>
+    <string name="license_hidden">Compresso</string>
+</resources>

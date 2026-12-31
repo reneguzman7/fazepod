@@ -1,0 +1,21 @@
+<resources>
+    <string name="about_title">关于 FazePod</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_free">免费，无广告，无内购。</string>
+    <string name="about_copyright">Copyright © 2026 The FazePod authors</string>
+    <string name="about_gpl">FazePod 是自由软件。你可以根据 GNU 通用公共许可证第 3 版的条款重新分发和修改本软件。英文全文见“许可证”。</string>
+    <string name="about_no_warranty">在法律允许的范围内，本程序不提供任何担保。详情请参阅许可证第 15 至 17 条。</string>
+    <string name="about_source">源代码</string>
+    <string name="about_link_failed">此手机上没有能打开 %1$s 的应用。</string>
+    <string name="about_credits_title">致谢</string>
+    <string name="about_credits">FazePod 参考了 LibrePods、CAPod 和 pods-battery 关于 AirPods 通信方式的公开成果。相关声明见“许可证”。这些项目未参与 FazePod 的开发，也未为其背书。</string>
+    <string name="trademark_notice">FazePod 是独立应用，与 Apple Inc. 无关联，也未获得其赞助或认可。AirPods 是 Apple Inc. 在美国及其他国家和地区注册的商标。</string>
+    <string name="privacy">隐私政策</string>
+    <string name="licenses">许可证</string>
+    <string name="license_intro">点按文档即可阅读。文档为英文。</string>
+    <string name="license_gpl">FazePod · GNU GPL 第 3 版</string>
+    <string name="license_notices">第三方声明</string>
+    <string name="license_apache">程序库 · Apache 许可证 2.0</string>
+    <string name="license_shown">已展开</string>
+    <string name="license_hidden">已收起</string>
+</resources>
