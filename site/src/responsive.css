@@ -209,9 +209,6 @@
     margin-left: 24px;
     gap: 24px;
   }
-  .ticker span:after {
-    font-size: 18px;
-  }
   .photos {
     gap: 24px 12px;
   }

@@ -294,7 +294,10 @@ function App() {
                   'Android 12+',
                   t('Obtainium ready', 'Con Obtainium'),
                 ].map((x) => (
-                  <span key={x}>{x}</span>
+                  <span key={x}>
+                    {x}
+                    <AudioLines aria-hidden="true" />
+                  </span>
                 ))}
               </div>
             ))}
