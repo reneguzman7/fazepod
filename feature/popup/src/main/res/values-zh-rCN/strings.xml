@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">电量弹窗</string>
+    <string name="popup_description">打开装有耳机的充电盒或连接耳机时显示电量。</string>
+    <string name="preview">预览</string>
+    <string name="alias_label">名称（可选）</string>
+    <string name="alias_placeholder">蓝牙名称</string>
+    <string name="on_lid_open">开盖时</string>
+    <string name="on_connect">连接时</string>
+    <string name="overlay">显示在其他应用的上层</string>
+    <string name="overlay_hint">此权限为可选项。离开 FazePod 后，手机解锁时会进行低功耗蓝牙扫描。附近的其他耳机也可能触发弹窗。</string>
+    <string name="duration">时长</string>
+    <string name="seconds">%1$d 秒</string>
+    <string name="animations">动画</string>
+    <string name="battery_pane">电量</string>
+    <string name="nearby">低功耗蓝牙 · 附近设备</string>
+    <string name="connected">已连接</string>
+    <string name="inside_only">目前仅在 FazePod 内显示弹窗。开启“显示在其他应用的上层”后，即可在其他界面看到弹窗。</string>
+    <string name="customization">自定义</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Bateria fraca</string>
+    <string name="tools_alert_title">Bateria fraca</string>
+    <string name="tools_alert_left">Esq. %1$d%%</string>
+    <string name="tools_alert_right">Dir. %1$d%%</string>
+    <string name="tools_alert_case">Estojo %1$d%%</string>
+    <string name="tools_alert_single">Fones %1$d%%</string>
+</resources>

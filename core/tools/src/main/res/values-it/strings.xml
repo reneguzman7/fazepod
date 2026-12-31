@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Batteria scarica</string>
+    <string name="tools_alert_title">Batteria scarica</string>
+    <string name="tools_alert_left">Sx %1$d%%</string>
+    <string name="tools_alert_right">Dx %1$d%%</string>
+    <string name="tools_alert_case">Custodia %1$d%%</string>
+    <string name="tools_alert_single">Cuffie %1$d%%</string>
+</resources>

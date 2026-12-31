@@ -1,0 +1,12 @@
+<resources>
+    <string name="widget_battery_name">Akku</string>
+    <string name="widget_battery_description">Akkustand beider Ohrhörer und des Case.</string>
+    <string name="widget_control_name">Akku und Modi</string>
+    <string name="widget_control_description">Akkustände anzeigen und per Tipp den Modus wechseln.</string>
+    <string name="widget_left_short">L</string>
+    <string name="widget_right_short">R</string>
+    <string name="widget_connected">Verbunden</string>
+    <string name="widget_not_connected">Getrennt</string>
+    <string name="widget_simulation">Simulation</string>
+    <string name="widget_mode_active">%1$s, aktiv</string>
+</resources>

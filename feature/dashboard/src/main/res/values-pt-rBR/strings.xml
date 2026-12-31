@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">Conectado</string>
+    <string name="phase_disconnected">Desconectado</string>
+    <string name="phase_bluetooth_off">Bluetooth desativado</string>
+    <string name="phase_connecting">Conectando…</string>
+    <string name="phase_retrying">Reconectando…</string>
+    <string name="phase_unsupported">Só bateria</string>
+    <string name="simulation_status">Simulação · %1$s</string>
+    <string name="nearby_unconfirmed">Estimativa de um par próximo, sem confirmação</string>
+    <string name="charging">Carregando</string>
+    <string name="in_ear">No ouvido</string>
+    <string name="not_in_ear">Fora do ouvido</string>
+    <string name="one_in_ear">Um fone no ouvido</string>
+    <string name="noise_control">Controle de ruído</string>
+    <string name="conversation_awareness">Detecção de Conversa</string>
+    <string name="controls_unsupported">Esta versão do Android bloqueia o canal de controle. A estimativa de bateria ainda funciona.</string>
+    <string name="notice_off">O modo Desativado não foi aceito.</string>
+    <string name="notice_not_confirmed">A alteração não foi confirmada.</string>
+    <string name="notice_not_worn">Coloque um fone no ouvido primeiro. Sem isso, as alterações são ignoradas.</string>
+    <string name="notice_not_worn_single">Coloque os fones primeiro. Sem isso, as alterações são ignoradas.</string>
+    <string name="worn">Em uso</string>
+    <string name="not_worn">Fora de uso</string>
+    <string name="limited_title">Este celular Android limita os controles</string>
+    <string name="limited_api_blocked">Esta versão do Android oculta o canal de troca de modos. A bateria e o pop-up continuam visíveis.</string>
+    <string name="limited_stack_rejected">O Bluetooth não conclui a conexão de controle. A bateria e o pop-up continuam visíveis.</string>
+    <string name="spoken_wear_estimate">%1$s, estimativa</string>
+</resources>

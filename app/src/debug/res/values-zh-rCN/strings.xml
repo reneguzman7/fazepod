@@ -1,0 +1,7 @@
+<resources>
+    <string name="debug_simulator">使用模拟器</string>
+    <string name="debug_model">模拟机型 · %1$s</string>
+    <string name="debug_disconnect">模拟断开连接</string>
+    <string name="debug_retry">重试连接</string>
+    <string name="debug_connect">完成连接</string>
+</resources>

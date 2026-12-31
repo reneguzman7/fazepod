@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">Verbunden</string>
+    <string name="phase_disconnected">Getrennt</string>
+    <string name="phase_bluetooth_off">Bluetooth aus</string>
+    <string name="phase_connecting">Verbinden…</string>
+    <string name="phase_retrying">Neu verbinden…</string>
+    <string name="phase_unsupported">Nur Akku</string>
+    <string name="simulation_status">Simulation · %1$s</string>
+    <string name="nearby_unconfirmed">Schätzung für ein Paar in der Nähe, nicht bestätigt</string>
+    <string name="charging">Lädt</string>
+    <string name="in_ear">Im Ohr</string>
+    <string name="not_in_ear">Nicht im Ohr</string>
+    <string name="one_in_ear">Ein Ohrhörer im Ohr</string>
+    <string name="noise_control">Geräuschkontrolle</string>
+    <string name="conversation_awareness">Konversationserkennung</string>
+    <string name="controls_unsupported">Diese Android-Version blockiert den Steuerkanal. Der Akkustand lässt sich weiterhin schätzen.</string>
+    <string name="notice_off">„Aus“ wurde nicht übernommen.</string>
+    <string name="notice_not_confirmed">Änderung nicht bestätigt.</string>
+    <string name="notice_not_worn">Setze zuerst einen Ohrhörer ein. Sonst werden Änderungen ignoriert.</string>
+    <string name="notice_not_worn_single">Setze zuerst den Kopfhörer auf. Sonst werden Änderungen ignoriert.</string>
+    <string name="worn">Aufgesetzt</string>
+    <string name="not_worn">Nicht aufgesetzt</string>
+    <string name="limited_title">Dieses Android-Smartphone schränkt die Steuerung ein</string>
+    <string name="limited_api_blocked">Diese Android-Version verbirgt den Kanal für den Moduswechsel. Akkuanzeige und Pop-up funktionieren weiterhin.</string>
+    <string name="limited_stack_rejected">Bluetooth kann die Steuerverbindung nicht herstellen. Akkuanzeige und Pop-up funktionieren weiterhin.</string>
+    <string name="spoken_wear_estimate">%1$s, geschätzt</string>
+</resources>

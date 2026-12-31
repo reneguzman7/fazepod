@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Fenêtre de batterie</string>
+    <string name="popup_description">Affiche le niveau de batterie quand vous ouvrez le boîtier avec les écouteurs à l\'intérieur ou quand ils se connectent.</string>
+    <string name="preview">Aperçu</string>
+    <string name="alias_label">Nom facultatif</string>
+    <string name="alias_placeholder">Nom Bluetooth</string>
+    <string name="on_lid_open">À l\'ouverture du boîtier</string>
+    <string name="on_connect">À la connexion</string>
+    <string name="overlay">Afficher par-dessus les autres applications</string>
+    <string name="overlay_hint">Cette autorisation est facultative. En dehors de FazePod, une recherche BLE à faible consommation reste active quand le téléphone est déverrouillé. Une autre paire à proximité peut déclencher la fenêtre.</string>
+    <string name="duration">Durée</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animations</string>
+    <string name="battery_pane">Niveaux de batterie</string>
+    <string name="nearby">BLE · Appareil à proximité</string>
+    <string name="connected">Connecté</string>
+    <string name="inside_only">La fenêtre apparaît uniquement dans FazePod. Activez « Afficher par-dessus les autres applications » pour la voir partout.</string>
+    <string name="customization">Personnalisation</string>
+</resources>

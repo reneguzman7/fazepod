@@ -1,0 +1,17 @@
+<resources>
+    <string name="notification_channel">Verbindung</string>
+    <string name="notification_connected">Ohrhörer verbunden</string>
+    <string name="notification_stop">Stopp</string>
+    <string name="notification_left">Links</string>
+    <string name="notification_right">Rechts</string>
+    <string name="notification_case_name">Case</string>
+    <string name="notification_headphones">Kopfhörer</string>
+    <string name="notification_level">%1$s %2$d%%</string>
+    <string name="notification_estimate">%1$s ca. %2$d%%</string>
+    <string name="notification_unknown">%1$s unbekannt</string>
+    <string name="notification_charging">wird geladen</string>
+    <string name="notification_in_ear">im Ohr</string>
+    <string name="notification_in_ear_estimate">vermutlich im Ohr</string>
+    <string name="notification_worn">aufgesetzt</string>
+    <string name="notification_last_known">zuletzt bekannt</string>
+</resources>

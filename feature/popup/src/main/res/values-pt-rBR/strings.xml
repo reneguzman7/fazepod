@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Pop-up de bateria</string>
+    <string name="popup_description">Mostra a bateria ao abrir o estojo com os fones dentro ou quando eles se conectam.</string>
+    <string name="preview">Prévia</string>
+    <string name="alias_label">Nome opcional</string>
+    <string name="alias_placeholder">Nome Bluetooth</string>
+    <string name="on_lid_open">Ao abrir a tampa</string>
+    <string name="on_connect">Ao conectar</string>
+    <string name="overlay">Exibir sobre outros apps</string>
+    <string name="overlay_hint">Esta permissão é opcional. Fora do FazePod, uma busca BLE de baixo consumo é feita com o celular desbloqueado. Outro par próximo pode acionar o pop-up.</string>
+    <string name="duration">Duração</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animações</string>
+    <string name="battery_pane">Níveis de bateria</string>
+    <string name="nearby">BLE · Dispositivo próximo</string>
+    <string name="connected">Conectado</string>
+    <string name="inside_only">Por enquanto, o pop-up só aparece no FazePod. Ative Exibir sobre outros apps para vê-lo em qualquer tela.</string>
+    <string name="customization">Personalização</string>
+</resources>

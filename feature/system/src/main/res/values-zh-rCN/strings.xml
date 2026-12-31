@@ -1,0 +1,7 @@
+<resources>
+    <string name="noise_tile_label">FazePod · 噪声控制</string>
+    <string name="tile_disconnected">未连接</string>
+    <string name="tile_reconnect">点按重新连接</string>
+    <string name="tile_battery_only">仅电量</string>
+    <string name="tile_no_noise_control">不可用</string>
+</resources>

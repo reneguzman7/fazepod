@@ -1,0 +1,7 @@
+<resources>
+    <string name="noise_tile_label">FazePod · Modus</string>
+    <string name="tile_disconnected">Getrennt</string>
+    <string name="tile_reconnect">Zum Verbinden tippen</string>
+    <string name="tile_battery_only">Nur Akku</string>
+    <string name="tile_no_noise_control">Nicht verfügbar</string>
+</resources>

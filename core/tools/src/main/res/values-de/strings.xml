@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Akku fast leer</string>
+    <string name="tools_alert_title">Akku fast leer</string>
+    <string name="tools_alert_left">Links %1$d%%</string>
+    <string name="tools_alert_right">Rechts %1$d%%</string>
+    <string name="tools_alert_case">Case %1$d%%</string>
+    <string name="tools_alert_single">Kopfhörer %1$d%%</string>
+</resources>

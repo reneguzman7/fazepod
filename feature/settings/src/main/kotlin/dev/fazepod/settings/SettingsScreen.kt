@@ -155,12 +155,17 @@ private fun TileModes(state: SettingsState, actions: SettingsActions) {
 @Composable
 private fun LanguagePicker() {
     val locales = LocalContext.current.getSystemService(LocaleManager::class.java)
-    val current = locales.applicationLocales.takeIf { !it.isEmpty }?.get(0)?.language.orEmpty()
+    val current = locales.applicationLocales.takeIf { !it.isEmpty }?.get(0)?.toLanguageTag().orEmpty()
     Choices(
         listOf(
             "" to stringResource(R.string.language_system),
             "en" to stringResource(R.string.language_english),
             "es" to stringResource(R.string.language_spanish),
+            "de" to stringResource(R.string.language_german),
+            "pt-BR" to stringResource(R.string.language_portuguese_brazil),
+            "zh-CN" to stringResource(R.string.language_chinese_simplified),
+            "fr" to stringResource(R.string.language_french),
+            "it" to stringResource(R.string.language_italian),
         ),
         current,
     ) { locales.applicationLocales = LocaleList.forLanguageTags(it) }

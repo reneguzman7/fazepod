@@ -1,0 +1,20 @@
+<resources>
+    <string name="bluetooth_unavailable">请打开蓝牙并返回 FazePod 重试。</string>
+    <string name="scan_failed">无法进行低功耗蓝牙扫描（%1$d）。请重新打开 FazePod。</string>
+    <string name="popup_simulator">模拟器已开启。请关闭模拟器以检测开盖操作。</string>
+    <string name="popup_setup">请允许访问蓝牙并在设置中选择你的 AirPods。</string>
+    <string name="overlay_not_found">请在设置中搜索“显示在其他应用的上层”。</string>
+    <string name="permission_reason">请允许访问蓝牙以选择 AirPods。通知权限为可选项。</string>
+    <string name="request_permissions">允许访问</string>
+    <string name="no_devices">请打开蓝牙并在设置中配对 AirPods。</string>
+    <string name="choose_device">选择 AirPods</string>
+    <string name="change_device">%1$s · 更换</string>
+    <string name="presence_enable">自动重新连接</string>
+    <string name="presence_hint">允许 Android 在这些 AirPods 连接时唤醒 FazePod，重启后也有效。</string>
+    <string name="presence_failed">Android 未能关联 AirPods。请保持连接并重试。</string>
+    <string name="tab_popup">弹窗</string>
+    <string name="tab_settings">设置</string>
+    <string name="presence_on">这些 AirPods 连接时，Android 会唤醒 FazePod。</string>
+    <string name="follow_pairs">跟随正在使用的耳机</string>
+    <string name="forget_pair">忘记这副耳机</string>
+</resources>

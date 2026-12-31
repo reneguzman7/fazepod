@@ -1,0 +1,7 @@
+<resources>
+    <string name="debug_simulator">Simulator verwenden</string>
+    <string name="debug_model">Simuliertes Modell · %1$s</string>
+    <string name="debug_disconnect">Verbindungsabbruch simulieren</string>
+    <string name="debug_retry">Erneut verbinden</string>
+    <string name="debug_connect">Verbindung herstellen</string>
+</resources>

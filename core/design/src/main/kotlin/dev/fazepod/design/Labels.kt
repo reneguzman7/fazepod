@@ -14,6 +14,10 @@ val NoiseControlMode.label: Int
         NoiseControlMode.OFF -> R.string.noise_off
     }
 
+/** Compact text for mode buttons and Quick Settings. Keep the full label for speech. */
+val NoiseControlMode.shortLabel: Int
+    get() = if (this == NoiseControlMode.ANC) R.string.noise_anc_short else label
+
 val NoiseControlMode.icon: Int
     get() = when (this) {
         NoiseControlMode.ANC -> R.drawable.ic_mode_anc

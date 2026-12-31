@@ -3,7 +3,7 @@ package dev.fazepod.system
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import dev.fazepod.bluetooth.PodsOwner
-import dev.fazepod.design.label
+import dev.fazepod.design.shortLabel
 import dev.fazepod.model.AirPodsState
 import dev.fazepod.model.AppleAudioModel
 import dev.fazepod.model.CommandState
@@ -54,7 +54,7 @@ class NoiseControlTileService : TileService() {
             TileStatus.RECONNECT -> getString(R.string.tile_reconnect)
             TileStatus.BATTERY_ONLY -> getString(R.string.tile_battery_only)
             TileStatus.NO_NOISE_CONTROL -> getString(R.string.tile_no_noise_control)
-            TileStatus.READY -> if (noise == null) "—" else getString(noise.label)
+            TileStatus.READY -> if (noise == null) "—" else getString(noise.shortLabel)
         }
         tile.updateTile()
     }

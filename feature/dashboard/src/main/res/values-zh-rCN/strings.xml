@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">已连接</string>
+    <string name="phase_disconnected">已断开</string>
+    <string name="phase_bluetooth_off">蓝牙已关闭</string>
+    <string name="phase_connecting">正在连接</string>
+    <string name="phase_retrying">正在重新连接</string>
+    <string name="phase_unsupported">仅电量</string>
+    <string name="simulation_status">模拟 · %1$s</string>
+    <string name="nearby_unconfirmed">根据附近一副耳机估算，尚未确认</string>
+    <string name="charging">充电中</string>
+    <string name="in_ear">已入耳</string>
+    <string name="not_in_ear">未入耳</string>
+    <string name="one_in_ear">单耳入耳</string>
+    <string name="noise_control">噪声控制</string>
+    <string name="conversation_awareness">对话感知</string>
+    <string name="controls_unsupported">此 Android 版本会阻止控制通道。仍可估算电量。</string>
+    <string name="notice_off">未能切换到“关闭”。</string>
+    <string name="notice_not_confirmed">更改未获确认。</string>
+    <string name="notice_not_worn">请先戴上一只耳机，否则更改不会生效。</string>
+    <string name="notice_not_worn_single">请先戴上耳机，否则更改不会生效。</string>
+    <string name="worn">已佩戴</string>
+    <string name="not_worn">未佩戴</string>
+    <string name="limited_title">此 Android 手机限制了控制功能</string>
+    <string name="limited_api_blocked">此 Android 版本隐藏了切换模式所需的通道。电量显示和弹窗仍可使用。</string>
+    <string name="limited_stack_rejected">手机蓝牙无法建立控制连接。电量显示和弹窗仍可使用。</string>
+    <string name="spoken_wear_estimate">%1$s，估计值</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="diagnostics_title">Diagnostic</string>
+    <string name="device">Appareil</string>
+    <string name="no_selection">Aucune sélection</string>
+    <string name="simulated">Simulé</string>
+    <string name="last_handshake">Dernière demande de connexion envoyée   %1$s</string>
+    <string name="resend_handshake">Renvoyer la demande de connexion</string>
+    <string name="failure_socket_closed">La connexion a été fermée ou refusée.</string>
+    <string name="failure_connect_timeout">Les écouteurs n\'ont pas accepté la connexion à temps.</string>
+    <string name="failure_handshake_timeout">Connexion établie, mais aucune réponse AAP en 8 secondes.</string>
+    <string name="failure_unsupported_api">Cette version d\'Android bloque le L2CAP classique.</string>
+    <string name="export_safe">Exporter le diagnostic filtré</string>
+    <string name="export_safe_hint">Masque les adresses, les noms et les paquets inconnus.</string>
+    <string name="copy_raw">Copier le journal complet · %1$d</string>
+    <string name="raw_warning">Le journal complet contient des données privées. Ne le publiez pas.</string>
+    <string name="filter_all">Tout</string>
+    <string name="model_line">Modèle   %1$s</string>
+    <string name="control_line">Commandes   %1$s</string>
+    <string name="control_unknown">Encore inconnu</string>
+    <string name="control_full">Complet</string>
+    <string name="control_ble_only">Batterie seule · %1$s</string>
+</resources>

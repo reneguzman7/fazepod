@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Akku-Pop-up</string>
+    <string name="popup_description">Zeigt den Akkustand, wenn du das Case mit eingelegten Ohrhörern öffnest oder wenn sie sich verbinden.</string>
+    <string name="preview">Vorschau</string>
+    <string name="alias_label">Name (optional)</string>
+    <string name="alias_placeholder">Bluetooth-Name</string>
+    <string name="on_lid_open">Beim Öffnen des Case</string>
+    <string name="on_connect">Beim Verbinden</string>
+    <string name="overlay">Über anderen Apps einblenden</string>
+    <string name="overlay_hint">Diese Berechtigung ist optional. Außerhalb von FazePod läuft bei entsperrtem Smartphone eine stromsparende BLE-Suche. Auch ein anderes Paar in der Nähe kann das Pop-up auslösen.</string>
+    <string name="duration">Dauer</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animationen</string>
+    <string name="battery_pane">Akkustände</string>
+    <string name="nearby">BLE · Gerät in der Nähe</string>
+    <string name="connected">Verbunden</string>
+    <string name="inside_only">Das Pop-up erscheint nur in FazePod. Aktiviere „Über anderen Apps einblenden“, um es überall zu sehen.</string>
+    <string name="customization">Anpassung</string>
+</resources>

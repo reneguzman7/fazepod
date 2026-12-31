@@ -12,11 +12,9 @@
     <string name="presence_enable">Reconectar automáticamente</string>
     <string name="presence_hint">Permite que Android active FazePod al conectar estos AirPods, también tras reiniciar.</string>
     <string name="presence_failed">Android no asoció los AirPods. Mantenlos conectados y vuelve a intentarlo.</string>
-    <string name="tab_home">AirPods</string>
     <string name="tab_popup">Ventana</string>
     <string name="tab_settings">Ajustes</string>
     <string name="presence_on">Android activa FazePod al conectar estos AirPods.</string>
     <string name="follow_pairs">Seguir el par en uso</string>
     <string name="forget_pair">Olvidar este par</string>
-    <string name="privacy_url">https://reneguzman7.github.io/fazepod/privacy.html</string>
 </resources>

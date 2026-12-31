@@ -1,0 +1,19 @@
+<resources>
+    <string name="popup_title">Popup batteria</string>
+    <string name="popup_description">Mostra la batteria quando apri la custodia con gli auricolari all\'interno o quando si connettono.</string>
+    <string name="preview">Anteprima</string>
+    <string name="alias_label">Nome facoltativo</string>
+    <string name="alias_placeholder">Nome Bluetooth</string>
+    <string name="on_lid_open">All\'apertura della custodia</string>
+    <string name="on_connect">Alla connessione</string>
+    <string name="overlay">Mostra sopra altre app</string>
+    <string name="overlay_hint">Questa autorizzazione è facoltativa. Fuori da FazePod, a telefono sbloccato, è attiva una scansione BLE a basso consumo. Un altro paio nelle vicinanze potrebbe far apparire il popup.</string>
+    <string name="duration">Durata</string>
+    <string name="seconds">%1$d s</string>
+    <string name="animations">Animazioni</string>
+    <string name="battery_pane">Livelli batteria</string>
+    <string name="nearby">BLE · Dispositivo vicino</string>
+    <string name="connected">Connesso</string>
+    <string name="inside_only">Per ora il popup appare solo in FazePod. Attiva Mostra sopra altre app per vederlo ovunque.</string>
+    <string name="customization">Personalizzazione</string>
+</resources>

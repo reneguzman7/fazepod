@@ -1,0 +1,22 @@
+<resources>
+    <string name="diagnostics_title">Diagnose</string>
+    <string name="device">Gerät</string>
+    <string name="no_selection">Nicht ausgewählt</string>
+    <string name="simulated">Simuliert</string>
+    <string name="last_handshake">Letzter Handshake gesendet   %1$s</string>
+    <string name="resend_handshake">Handshake erneut senden</string>
+    <string name="failure_socket_closed">Verbindung geschlossen oder abgelehnt.</string>
+    <string name="failure_connect_timeout">Die Ohrhörer haben die Verbindung nicht rechtzeitig angenommen.</string>
+    <string name="failure_handshake_timeout">Verbunden, aber innerhalb von 8 Sekunden kam keine AAP-Antwort.</string>
+    <string name="failure_unsupported_api">Diese Android-Version blockiert klassisches L2CAP.</string>
+    <string name="export_safe">Bereinigte Diagnose exportieren</string>
+    <string name="export_safe_hint">Blendet Adressen, Namen und unbekannte Pakete aus.</string>
+    <string name="copy_raw">Gesamtes Protokoll kopieren · %1$d</string>
+    <string name="raw_warning">Das vollständige Protokoll enthält private Daten. Veröffentliche es nicht.</string>
+    <string name="filter_all">Alle</string>
+    <string name="model_line">Modell   %1$s</string>
+    <string name="control_line">Steuerung   %1$s</string>
+    <string name="control_unknown">Noch unbekannt</string>
+    <string name="control_full">Vollständig</string>
+    <string name="control_ble_only">Nur Akku · %1$s</string>
+</resources>

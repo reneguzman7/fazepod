@@ -1,0 +1,22 @@
+<resources>
+    <string name="diagnostics_title">诊断</string>
+    <string name="device">设备</string>
+    <string name="no_selection">未选择</string>
+    <string name="simulated">模拟设备</string>
+    <string name="last_handshake">上次发送握手请求   %1$s</string>
+    <string name="resend_handshake">重新发送握手请求</string>
+    <string name="failure_socket_closed">连接已关闭或被拒绝。</string>
+    <string name="failure_connect_timeout">耳机未及时接受连接。</string>
+    <string name="failure_handshake_timeout">已连接，但 8 秒内未收到 AAP 响应。</string>
+    <string name="failure_unsupported_api">此 Android 版本会阻止经典蓝牙 L2CAP。</string>
+    <string name="export_safe">导出脱敏诊断信息</string>
+    <string name="export_safe_hint">隐藏地址、名称和未知数据包。</string>
+    <string name="copy_raw">复制完整日志 · %1$d</string>
+    <string name="raw_warning">完整日志包含隐私数据。请勿公开发布。</string>
+    <string name="filter_all">全部</string>
+    <string name="model_line">机型   %1$s</string>
+    <string name="control_line">控制   %1$s</string>
+    <string name="control_unknown">暂时未知</string>
+    <string name="control_full">完整控制</string>
+    <string name="control_ble_only">仅电量 · %1$s</string>
+</resources>

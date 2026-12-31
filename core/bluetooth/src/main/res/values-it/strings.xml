@@ -1,0 +1,17 @@
+<resources>
+    <string name="notification_channel">Connessione</string>
+    <string name="notification_connected">Auricolari connessi</string>
+    <string name="notification_stop">Ferma</string>
+    <string name="notification_left">Sx</string>
+    <string name="notification_right">Dx</string>
+    <string name="notification_case_name">Custodia</string>
+    <string name="notification_headphones">Cuffie</string>
+    <string name="notification_level">%1$s %2$d%%</string>
+    <string name="notification_estimate">%1$s circa %2$d%%</string>
+    <string name="notification_unknown">%1$s, livello ignoto</string>
+    <string name="notification_charging">in carica</string>
+    <string name="notification_in_ear">indossato</string>
+    <string name="notification_in_ear_estimate">probabilmente indossato</string>
+    <string name="notification_worn">indossate</string>
+    <string name="notification_last_known">ultimo dato</string>
+</resources>

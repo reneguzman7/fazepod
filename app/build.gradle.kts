@@ -54,7 +54,7 @@ android {
     testOptions { unitTests.isReturnDefaultValues = true } // android.util.Log
     buildFeatures { compose = true }
     // The same languages as res/xml/locales_config.xml. Libraries bring about eighty more.
-    androidResources { localeFilters += listOf("en", "es") }
+    androidResources { localeFilters += listOf("en", "es", "de", "pt-rBR", "zh-rCN", "fr", "it") }
     // Only the coroutines debugger and kotlin-reflect read these files, and FazePod uses neither.
     packaging { resources { excludes += listOf("DebugProbesKt.bin", "kotlin/**") } }
 }

@@ -246,7 +246,13 @@ private fun ModeTile(
         ) {
             Icon(painterResource(mode.icon), contentDescription = null, Modifier.size(26.dp))
             Spacer(Modifier.height(8.dp))
-            Text(stringResource(mode.label), textAlign = TextAlign.Center, style = MaterialTheme.typography.labelSmall)
+            val fullLabel = stringResource(mode.label)
+            Text(
+                stringResource(mode.shortLabel),
+                Modifier.clearAndSetSemantics { contentDescription = fullLabel },
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.labelSmall,
+            )
         }
     }
 }

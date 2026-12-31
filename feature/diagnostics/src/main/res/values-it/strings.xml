@@ -1,0 +1,22 @@
+<resources>
+    <string name="diagnostics_title">Diagnostica</string>
+    <string name="device">Dispositivo</string>
+    <string name="no_selection">Nessuna selezione</string>
+    <string name="simulated">Simulato</string>
+    <string name="last_handshake">Ultimo handshake inviato   %1$s</string>
+    <string name="resend_handshake">Invia di nuovo l\'handshake</string>
+    <string name="failure_socket_closed">Connessione chiusa o rifiutata.</string>
+    <string name="failure_connect_timeout">Gli auricolari non hanno accettato la connessione in tempo.</string>
+    <string name="failure_handshake_timeout">Connessione stabilita, ma nessuna risposta AAP entro 8 secondi.</string>
+    <string name="failure_unsupported_api">Questa versione di Android blocca L2CAP classico.</string>
+    <string name="export_safe">Esporta diagnostica sicura</string>
+    <string name="export_safe_hint">Nasconde indirizzi, nomi e pacchetti sconosciuti.</string>
+    <string name="copy_raw">Copia registro completo · %1$d</string>
+    <string name="raw_warning">Il registro completo contiene dati privati. Non pubblicarlo.</string>
+    <string name="filter_all">Tutti</string>
+    <string name="model_line">Modello   %1$s</string>
+    <string name="control_line">Controllo   %1$s</string>
+    <string name="control_unknown">Ancora sconosciuto</string>
+    <string name="control_full">Completo</string>
+    <string name="control_ble_only">Solo batteria · %1$s</string>
+</resources>

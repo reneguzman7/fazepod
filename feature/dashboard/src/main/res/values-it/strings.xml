@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">Connesso</string>
+    <string name="phase_disconnected">Disconnesso</string>
+    <string name="phase_bluetooth_off">Bluetooth disattivato</string>
+    <string name="phase_connecting">Connessione…</string>
+    <string name="phase_retrying">Riconnessione…</string>
+    <string name="phase_unsupported">Solo batteria</string>
+    <string name="simulation_status">Simulazione · %1$s</string>
+    <string name="nearby_unconfirmed">Stima per un paio nelle vicinanze, non confermata</string>
+    <string name="charging">In carica</string>
+    <string name="in_ear">Indossato</string>
+    <string name="not_in_ear">Non indossato</string>
+    <string name="one_in_ear">Un auricolare indossato</string>
+    <string name="noise_control">Controllo rumore</string>
+    <string name="conversation_awareness">Rilevamento conversazione</string>
+    <string name="controls_unsupported">Questa versione di Android blocca il canale di controllo. La stima della batteria resta disponibile.</string>
+    <string name="notice_off">La modalità Disattivato non è stata accettata.</string>
+    <string name="notice_not_confirmed">Modifica non confermata.</string>
+    <string name="notice_not_worn">Indossa prima un auricolare. Altrimenti le modifiche vengono ignorate.</string>
+    <string name="notice_not_worn_single">Indossa prima le cuffie. Altrimenti le modifiche vengono ignorate.</string>
+    <string name="worn">Indossate</string>
+    <string name="not_worn">Non indossate</string>
+    <string name="limited_title">Questo telefono Android limita i comandi</string>
+    <string name="limited_api_blocked">Questa versione di Android nasconde il canale per cambiare modalità. Il livello della batteria e il popup restano disponibili.</string>
+    <string name="limited_stack_rejected">Il Bluetooth non riesce a stabilire la connessione di controllo. Il livello della batteria e il popup restano disponibili.</string>
+    <string name="spoken_wear_estimate">%1$s, stima</string>
+</resources>

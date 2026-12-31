@@ -1,0 +1,27 @@
+<resources>
+    <string name="phase_connected">Connecté</string>
+    <string name="phase_disconnected">Déconnecté</string>
+    <string name="phase_bluetooth_off">Bluetooth désactivé</string>
+    <string name="phase_connecting">Connexion…</string>
+    <string name="phase_retrying">Reconnexion…</string>
+    <string name="phase_unsupported">Batterie seule</string>
+    <string name="simulation_status">Simulation · %1$s</string>
+    <string name="nearby_unconfirmed">Estimation pour une paire à proximité, non confirmée</string>
+    <string name="charging">En charge</string>
+    <string name="in_ear">Dans l\'oreille</string>
+    <string name="not_in_ear">Hors de l\'oreille</string>
+    <string name="one_in_ear">Un écouteur dans l\'oreille</string>
+    <string name="noise_control">Contrôle du bruit</string>
+    <string name="conversation_awareness">Détection des conversations</string>
+    <string name="controls_unsupported">Cette version d\'Android bloque le canal de commande. L\'estimation de la batterie reste disponible.</string>
+    <string name="notice_off">Le mode Désactivé a été refusé.</string>
+    <string name="notice_not_confirmed">La modification n\'a pas été confirmée.</string>
+    <string name="notice_not_worn">Mettez d\'abord un écouteur. Sinon, les modifications sont ignorées.</string>
+    <string name="notice_not_worn_single">Mettez d\'abord le casque. Sinon, les modifications sont ignorées.</string>
+    <string name="worn">Porté</string>
+    <string name="not_worn">Non porté</string>
+    <string name="limited_title">Ce téléphone Android limite les commandes</string>
+    <string name="limited_api_blocked">Cette version d\'Android masque le canal de changement de mode. Le niveau de batterie et la fenêtre restent disponibles.</string>
+    <string name="limited_stack_rejected">Le Bluetooth ne parvient pas à établir la connexion de commande. Le niveau de batterie et la fenêtre restent disponibles.</string>
+    <string name="spoken_wear_estimate">%1$s, estimation</string>
+</resources>

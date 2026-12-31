@@ -1,0 +1,12 @@
+<resources>
+    <string name="widget_battery_name">电量</string>
+    <string name="widget_battery_description">显示左右耳机和充电盒的电量。</string>
+    <string name="widget_control_name">电量与噪声控制</string>
+    <string name="widget_control_description">查看电量，轻点即可切换噪声控制模式。</string>
+    <string name="widget_left_short">左</string>
+    <string name="widget_right_short">右</string>
+    <string name="widget_connected">已连接</string>
+    <string name="widget_not_connected">未连接</string>
+    <string name="widget_simulation">模拟</string>
+    <string name="widget_mode_active">%1$s，已启用</string>
+</resources>

@@ -1,0 +1,22 @@
+<resources>
+    <string name="noise_anc">Réduction du bruit</string>
+    <string name="noise_anc_short">ANC</string>
+    <string name="noise_transparency">Transparence</string>
+    <string name="noise_adaptive">Adaptatif</string>
+    <string name="noise_off">Désactivé</string>
+    <string name="earbud_left">Gauche</string>
+    <string name="earbud_right">Droite</string>
+    <string name="charging_case">Boîtier</string>
+    <string name="headphones">Casque</string>
+    <string name="model_unknown">Modèle inconnu</string>
+    <string name="close">Fermer</string>
+    <string name="reconnect">Reconnecter</string>
+    <string name="last_known">Dernier relevé</string>
+    <string name="find_earbuds">Localiser les écouteurs</string>
+    <string name="find_headphones">Localiser le casque</string>
+    <string name="spoken_level">%1$s %2$d %%</string>
+    <string name="spoken_estimate">%1$s environ %2$d %%</string>
+    <string name="spoken_unknown">%1$s, niveau inconnu</string>
+    <string name="spoken_charging">%1$s en charge</string>
+    <string name="spoken_last_known">%1$s, dernier relevé</string>
+</resources>

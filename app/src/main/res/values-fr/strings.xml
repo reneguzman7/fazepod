@@ -1,0 +1,20 @@
+<resources>
+    <string name="bluetooth_unavailable">Activez le Bluetooth et revenez dans FazePod pour réessayer.</string>
+    <string name="scan_failed">Recherche BLE indisponible (%1$d). Rouvrez FazePod.</string>
+    <string name="popup_simulator">Le simulateur est actif. Désactivez-le pour détecter l\'ouverture du boîtier.</string>
+    <string name="popup_setup">Autorisez l\'accès au Bluetooth et choisissez vos AirPods dans les paramètres.</string>
+    <string name="overlay_not_found">Recherchez « Afficher par-dessus les autres applications » dans les paramètres.</string>
+    <string name="permission_reason">Autorisez l\'accès au Bluetooth pour choisir vos AirPods. Les notifications sont facultatives.</string>
+    <string name="request_permissions">Autoriser l\'accès</string>
+    <string name="no_devices">Activez le Bluetooth et associez vos AirPods dans les paramètres.</string>
+    <string name="choose_device">Choisir les AirPods</string>
+    <string name="change_device">%1$s · Modifier</string>
+    <string name="presence_enable">Reconnexion automatique</string>
+    <string name="presence_hint">Android peut réactiver FazePod quand ces AirPods se connectent, même après un redémarrage.</string>
+    <string name="presence_failed">Android n\'a pas pu associer les AirPods. Gardez-les connectés et réessayez.</string>
+    <string name="tab_popup">Fenêtre</string>
+    <string name="tab_settings">Paramètres</string>
+    <string name="presence_on">Android réactive FazePod quand ces AirPods se connectent.</string>
+    <string name="follow_pairs">Suivre la paire utilisée</string>
+    <string name="forget_pair">Oublier cette paire</string>
+</resources>

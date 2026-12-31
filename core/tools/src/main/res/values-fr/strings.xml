@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">Batterie faible</string>
+    <string name="tools_alert_title">Batterie faible</string>
+    <string name="tools_alert_left">Gauche %1$d %%</string>
+    <string name="tools_alert_right">Droite %1$d %%</string>
+    <string name="tools_alert_case">Boîtier %1$d %%</string>
+    <string name="tools_alert_single">Casque %1$d %%</string>
+</resources>

@@ -23,6 +23,11 @@
     <!-- Each language in its own name. -->
     <string name="language_english" translatable="false">English</string>
     <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <string name="language_portuguese_brazil" translatable="false">Português (Brasil)</string>
+    <string name="language_chinese_simplified" translatable="false">简体中文</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_italian" translatable="false">Italiano</string>
     <string name="reconnect_hint">Closes the control connection and opens it again.</string>
     <string name="open_diagnostics">Diagnostics</string>
     <string name="show_guide">Show the setup guide</string>

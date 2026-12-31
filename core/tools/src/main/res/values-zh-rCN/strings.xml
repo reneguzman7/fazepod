@@ -1,0 +1,8 @@
+<resources>
+    <string name="tools_alert_channel">电量低</string>
+    <string name="tools_alert_title">电量低</string>
+    <string name="tools_alert_left">左耳 %1$d%%</string>
+    <string name="tools_alert_right">右耳 %1$d%%</string>
+    <string name="tools_alert_case">充电盒 %1$d%%</string>
+    <string name="tools_alert_single">头戴式耳机 %1$d%%</string>
+</resources>

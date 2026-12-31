@@ -1,0 +1,12 @@
+<resources>
+    <string name="widget_battery_name">Batteria</string>
+    <string name="widget_battery_description">Livelli della batteria di entrambi gli auricolari e della custodia.</string>
+    <string name="widget_control_name">Batteria e rumore</string>
+    <string name="widget_control_description">Mostra la batteria e cambia modalità di controllo del rumore con un tocco.</string>
+    <string name="widget_left_short">S</string>
+    <string name="widget_right_short">D</string>
+    <string name="widget_connected">Connesso</string>
+    <string name="widget_not_connected">Disconnesso</string>
+    <string name="widget_simulation">Simulazione</string>
+    <string name="widget_mode_active">%1$s, attivo</string>
+</resources>

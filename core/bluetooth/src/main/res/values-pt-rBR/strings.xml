@@ -1,0 +1,17 @@
+<resources>
+    <string name="notification_channel">Conexão</string>
+    <string name="notification_connected">Fones conectados</string>
+    <string name="notification_stop">Parar</string>
+    <string name="notification_left">Esq.</string>
+    <string name="notification_right">Dir.</string>
+    <string name="notification_case_name">Estojo</string>
+    <string name="notification_headphones">Fones</string>
+    <string name="notification_level">%1$s %2$d%%</string>
+    <string name="notification_estimate">%1$s cerca de %2$d%%</string>
+    <string name="notification_unknown">%1$s sem dados</string>
+    <string name="notification_charging">carregando</string>
+    <string name="notification_in_ear">no ouvido</string>
+    <string name="notification_in_ear_estimate">provavelmente no ouvido</string>
+    <string name="notification_worn">em uso</string>
+    <string name="notification_last_known">última leitura</string>
+</resources>
