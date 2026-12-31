@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - '.github/FUNDING.yml'
       - 'docs/PRIVACY_POLICY.md'
       - 'docs/assets/**'
       - 'README.md'

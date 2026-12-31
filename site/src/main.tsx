@@ -25,6 +25,7 @@ type Language = 'en' | 'es'
 declare const __DOCS__: Record<Language, Awaited<ReturnType<typeof readme>>>
 const repo = 'https://github.com/reneguzman7/fazepod'
 const latest = repo + '/releases/latest'
+const support = document.querySelector<HTMLLinkElement>('link[rel="payment"]')!.href
 const screens = ['dashboard', 'popup', 'widget']
 const anchors = ['features', 'screens', 'privacy', 'install']
 
@@ -459,6 +460,7 @@ function App() {
             [nav[2], policy],
             ['GitHub', repo],
             ['Releases', repo + '/releases'],
+            [t('Support on Ko-fi', 'Apoyar en Ko-fi'), support],
             [t('Changelog', 'Cambios'), repo + '/blob/main/CHANGELOG.md'],
             [t('License', 'Licencia') + ' (GPL-3.0)', repo + '/blob/main/LICENSE'],
           ].map(([label, href]) => (

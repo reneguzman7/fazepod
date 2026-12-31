@@ -1,3 +1,12 @@
+export async function supportUrl() {
+  const funding = Bun.YAML.parse(await Bun.file('../.github/FUNDING.yml').text()) as { ko_fi?: string }
+  const user = funding?.ko_fi
+  if (typeof user !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(user)) {
+    throw Error('Expected a Ko-fi username in .github/FUNDING.yml')
+  }
+  return 'https://ko-fi.com/' + user
+}
+
 export const images = [
   'logo.svg',
   ...['dashboard', 'popup', 'widget'].map((name) => 'screenshots/' + name + '.png'),

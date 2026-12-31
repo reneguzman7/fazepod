@@ -1,5 +1,5 @@
 import { marked } from 'marked'
-import { palette } from './content'
+import { palette, supportUrl } from './content'
 
 export async function privacy(stylesheet: string) {
   const policy = (await Bun.file('../docs/PRIVACY_POLICY.md').text()).replaceAll('\r', '')
@@ -21,7 +21,9 @@ export async function privacy(stylesheet: string) {
 <link rel="stylesheet" href="${stylesheet}">${await palette()}</head>
 <body class="policy"><main><a href="./">← FazePod</a>
 ${html}
-<a href="./">← FazePod</a></main></body></html>`
+<a href="./">← FazePod</a> ·
+<a href="${await supportUrl()}" target="_blank" rel="noopener noreferrer">Support on Ko-fi / <span lang="es">Apoyar en Ko-fi</span></a>
+</main></body></html>`
 }
 
 if (import.meta.main) {

@@ -1,5 +1,5 @@
 import { defineConfig, type ViteDevServer } from 'vite'
-import { images, palette, readme } from './scripts/content'
+import { images, palette, readme, supportUrl } from './scripts/content'
 import { privacy } from './scripts/build-privacy'
 
 export default defineConfig(async ({ command }) => ({
@@ -10,7 +10,8 @@ export default defineConfig(async ({ command }) => ({
     {
       name: 'fazepod-resources',
       async transformIndexHtml(html: string) {
-        return html.replace('</head>', (await palette()) + '</head>')
+        const support = `<link rel="payment" href="${await supportUrl()}">`
+        return html.replace('</head>', support + (await palette()) + '</head>')
       },
       configureServer(server: ViteDevServer) {
         server.middlewares.use(async (req, res, next) => {

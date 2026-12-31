@@ -135,6 +135,8 @@ FazePod exists thanks to the public work of [LibrePods](https://github.com/libre
 
 If you use FazePod on an untested phone or pair of earbuds, a [compatibility report](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml) helps other users know what to expect.
 
+If you find FazePod useful, you can also support its development on [Ko-fi](https://ko-fi.com/reneguzman7).
+
 ## License
 
 Copyright (C) 2026 The FazePod authors

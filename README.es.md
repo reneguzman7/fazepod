@@ -135,6 +135,8 @@ FazePod se basa en el trabajo de [LibrePods](https://github.com/librepods-org/li
 
 Si usas FazePod con un teléfono o unos auriculares aún sin probar, un [informe de compatibilidad](https://github.com/reneguzman7/fazepod/issues/new?template=device_compatibility.yml) ayuda a otras personas a saber qué esperar.
 
+Si FazePod te resulta útil, también puedes apoyar su desarrollo en [Ko-fi](https://ko-fi.com/reneguzman7).
+
 ## Licencia
 
 Copyright (C) 2026 Los autores de FazePod
