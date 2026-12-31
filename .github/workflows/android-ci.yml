@@ -1,12 +1,24 @@
 name: Android CI
 
-# A branch with a pull request would otherwise build the same commit twice. The notices are Markdown and ship in the app.
+# Skip site-only changes. The third-party notices ship in the app.
 on:
   push:
     branches: [main]
-    paths: ['**', '!**.md', 'THIRD_PARTY_NOTICES.md']
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!site/**'
+      - '!docs/assets/**'
+      - '!.github/workflows/pages.yml'
+      - 'THIRD_PARTY_NOTICES.md'
   pull_request:
-    paths: ['**', '!**.md', 'THIRD_PARTY_NOTICES.md']
+    paths:
+      - '**'
+      - '!**/*.md'
+      - '!site/**'
+      - '!docs/assets/**'
+      - '!.github/workflows/pages.yml'
+      - 'THIRD_PARTY_NOTICES.md'
   workflow_dispatch:
 
 permissions:
