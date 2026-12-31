@@ -28,6 +28,10 @@ android {
         versionCode = 7
         versionName = "0.7"
     }
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
     signingConfigs {
         if (uploadKeystore?.isFile == true) {
             create("release") {
