@@ -1,10 +1,33 @@
-# FazePod
+<p align="center">
+  <img src="docs/assets/logo.svg" width="88" alt="" />
+</p>
+<h1 align="center">FazePod</h1>
+<p align="center">Battery levels, noise control and automatic pause for AirPods on Android.</p>
+<p align="center">
+  <a href="LICENSE"><img src="docs/assets/badges/license.svg" alt="GPL-3.0" /></a>
+  <a href="https://github.com/reneguzman7/fazepod/releases/latest"><img src="docs/assets/badges/release.svg" alt="Latest release" /></a>
+  <img src="docs/assets/badges/size.svg" alt="APK ~3.3 MB" />
+  <a href="docs/PRIVACY_POLICY.md"><img src="docs/assets/badges/privacy.svg" alt="Zero INTERNET permission" /></a>
+</p>
+<p align="center"><a href="README.es.md">Español</a></p>
 
-Battery, noise modes and automatic pause for AirPods on Android. Free software, without ads, purchases or accounts.
+<p align="center">
+  <img src="docs/assets/screenshots/dashboard.png" width="205" align="middle" alt="Dashboard with noise controls" />
+  <img src="docs/assets/screenshots/popup.png" width="205" align="middle" alt="Battery popup for both earbuds and the case" />
+  <img src="docs/assets/screenshots/widget.png" width="205" align="middle" alt="Battery and noise control widgets" />
+</p>
 
-[Español](README.es.md)
+## Install
 
-<!-- Screenshots, once they exist: home, popup, notification and widgets. -->
+Requires Android 12 or later. FazePod is free software with no ads, purchases or accounts.
+
+1. Open the latest release on [GitHub Releases](https://github.com/reneguzman7/fazepod/releases) and download the file ending in `-release.apk`. The `.sha256` file is for verifying the download.
+2. Open the APK and tap **Install**. If Android prompts you, allow installation from that source.
+3. Pair your AirPods in Android’s Bluetooth settings and open FazePod.
+
+**Automatic updates with Obtainium** — Tap **Add app**, paste `https://github.com/reneguzman7/fazepod` and confirm. Enable background checks and automatic update installation. Android may ask you to confirm an install.
+
+A Google Play release is planned. If it uses a different signing key, uninstall one version before installing the other.
 
 ## What it does
 
@@ -39,22 +62,17 @@ FazePod installs on Android 12 or later. What you get there depends on the phone
 
 FazePod does not need root.
 
+## FAQ
+
+**Can I make the AirPods Pro 2 case play a sound?**
+
+FazePod can play a tone on the earbuds, but it cannot ring the case speaker. That feature uses Apple’s proprietary, encrypted Find My protocol linked to iCloud.
+
 ## Privacy
 
 FazePod does not ask for the internet permission, so Android does not let it open network connections. What it reads from your earbuds is processed on the phone. There are no accounts, ads or analytics.
 
 Two things leave the app only when you ask: the diagnostics that you export, and links that open in your browser. The stores and websites where you download FazePod have their own policies. More in the [privacy policy](docs/PRIVACY_POLICY.md).
-
-## Install
-
-There is no public release yet.
-
-- **GitHub:** signed APK files will be in [Releases](../../releases).
-- **Google Play:** planned. <!-- Add the link when the listing exists. -->
-
-The two may be signed with different keys. In that case, uninstall one before you install the other.
-
-Pair your AirPods in Android's Bluetooth settings first, then open FazePod.
 
 ## Build
 

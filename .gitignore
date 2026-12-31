@@ -13,3 +13,6 @@ local.properties
 *.pem
 *.b64
 keystore.properties
+
+# Original screenshots may contain personal device names.
+/WhatsApp*.zip
